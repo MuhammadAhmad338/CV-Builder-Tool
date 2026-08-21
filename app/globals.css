@@ -9,6 +9,9 @@
 @media(max-width:500px){.hero h1{font-size:46px}.hero-actions{flex-direction:column;gap:16px}.feature-grid{grid-template-columns:1fr}.section{padding:75px 24px}.workflow{padding-top:75px;padding-bottom:75px}.product-body{height:330px}.fake-page{padding:25px}.builder-download{font-size:0;gap:0}.builder-download svg{display:block}.cv-page{font-size:6px}.cv-head h1{font-size:18px}.cv-section{margin-top:11px}footer>div{flex-direction:column;gap:20px}}
 /* Corrective declaration for the decorative hero glow. */
 .hero-glow{filter:blur(35px)}
+.brand-icon{overflow:hidden;padding:0!important;background:none!important;box-shadow:0 5px 15px #4f46e533;flex:0 0 auto}
+.brand-icon img{display:block;width:100%;height:100%}
+.brand-icon-small{width:25px!important;height:25px!important;border-radius:7px!important}
 /* Manrope is used for supporting copy, controls, and body text. */
 body{font-family:var(--font-body),Arial,sans-serif}
 
@@ -64,3 +67,18 @@ body{font-family:var(--font-body),Arial,sans-serif}
 .cv-elegant .cv-skills{justify-content:center}.cv-elegant .cv-skills span{background:#f7eff5;color:#713b69}
 
 @media(max-width:500px){.cv-swiss{border-top-width:8px;padding:7vw}.cv-compact{padding:6vw}.cv-elegant{border-top-width:6px;padding:9vw}}
+
+/* Search-friendly FAQ content */
+.faq-section{padding:105px 24px;max-width:900px;margin:0 auto}
+.faq-section .section-heading{text-align:center;margin-bottom:50px}
+.faq-section .section-heading>span{font-size:10px;letter-spacing:1.8px;color:var(--indigo);font-weight:800}
+.faq-section h2{font-family:var(--display),Georgia,serif;font-size:47px;font-weight:400;letter-spacing:-1.5px;margin:15px 0}
+.faq-section .section-heading p{color:var(--muted);line-height:1.7}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:0 4px}
+.faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:14px;font-weight:700;cursor:pointer}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary span{font-size:21px;color:var(--indigo);font-weight:400;transition:transform .2s}
+.faq-list details[open] summary span{transform:rotate(45deg)}
+.faq-list details p{max-width:720px;margin:-5px 0 22px;color:var(--muted);font-size:13px;line-height:1.75}
+@media(max-width:760px){.faq-section{padding:75px 24px}.faq-section h2{font-size:39px}}
