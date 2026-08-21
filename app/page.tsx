@@ -1,69 +1,22 @@
-import Image from "next/image";
-
+import Link from "next/link";
+import { ArrowRight, Check, Clock3, Download, FileCheck2, LayoutTemplate, LockKeyhole, PencilLine, Sparkles, Zap } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+const features = [
+  { icon: <FileCheck2/>, title: "Built for ATS", text: "Clean layouts and structure designed to pass applicant tracking systems." },
+  { icon: <Zap/>, title: "Real-time preview", text: "See every edit come to life instantly in a true-to-page preview." },
+  { icon: <LayoutTemplate/>, title: "Professional templates", text: "Choose from refined designs built for every stage of your career." },
+  { icon: <Download/>, title: "PDF ready", text: "Export a crisp, polished PDF that looks right on every device." },
+  { icon: <LockKeyhole/>, title: "Private by design", text: "Your data stays in your browser. No account or upload required." },
+  { icon: <Clock3/>, title: "Ready in minutes", text: "Helpful structure makes it easy to build a strong CV, quickly." },
+];
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main><SiteHeader/>
+    <section className="hero"><div className="hero-glow"/><div className="eyebrow"><Sparkles size={14}/> The smarter way to build your CV</div><h1>Create a CV that<br/><em>opens doors.</em></h1><p>Build a clean, ATS-friendly CV with professional templates, real-time editing, and instant PDF downloads.</p><div className="hero-actions"><Link href="/builder" className="button">Create my CV <ArrowRight size={17}/></Link><Link href="/templates" className="text-link">View templates <span>↗</span></Link></div><div className="trust"><span><span className="avatars">AM</span><span className="avatars peach">JS</span><span className="avatars green">KL</span></span><span><b>Built for ambitious people</b><small><Check size={13}/> Free. No sign-up needed.</small></span></div>
+      <div className="hero-product"><div className="product-bar"><div className="mini-logo"><FileCheck2 size={15}/></div><span>Alex Morgan’s CV</span><span className="saved"><Check size={13}/> Saved</span><button>Download PDF</button></div><div className="product-body"><div className="fake-editor"><b>Personal details</b>{["Full name","Job title","Email","Phone"].map((x,i)=><div className="fake-input" key={x}><small>{x}</small><span>{["Alex Morgan","Senior Product Designer","alex.morgan@example.com","+1 415 555 0142"][i]}</span></div>)}</div><div className="fake-page"><small>ALEX MORGAN</small><h3>Senior Product Designer</h3><p>San Francisco, CA · alex.morgan@example.com · +1 415 555 0142</p><hr/><b>PROFILE</b><p>Product designer with 7+ years of experience turning complex problems into simple, intuitive digital experiences.</p><b>EXPERIENCE</b><h4>Senior Product Designer <span>2022 — PRESENT</span></h4><p>Northstar Labs · San Francisco, CA</p><ul><li>Led end-to-end design for the core analytics platform.</li><li>Built a cross-product design system used by five teams.</li></ul></div></div></div>
+    </section>
+    <section id="features" className="section"><div className="section-heading"><span>EVERYTHING YOU NEED</span><h2>A better CV, without the busywork.</h2><p>Thoughtful tools that help you focus on telling your story—not formatting it.</p></div><div className="feature-grid">{features.map(f=><article key={f.title}><i>{f.icon}</i><h3>{f.title}</h3><p>{f.text}</p></article>)}</div></section>
+    <section className="workflow"><div><span className="kicker">HOW IT WORKS</span><h2>From blank page to<br/>job-ready in three steps.</h2><p>No design skills, tutorials, or fiddly formatting. Just your experience, beautifully presented.</p><Link href="/builder" className="text-link strong">Start building for free <ArrowRight size={16}/></Link></div><ol><li><span>01</span><i><PencilLine/></i><div><h3>Add your experience</h3><p>Fill in your details with simple, guided sections.</p></div></li><li><span>02</span><i><LayoutTemplate/></i><div><h3>Choose your style</h3><p>Pick a professional template that feels like you.</p></div></li><li><span>03</span><i><Download/></i><div><h3>Download and apply</h3><p>Export your finished CV as a polished PDF.</p></div></li></ol></section>
+    <section className="cta"><div className="eyebrow light"><Sparkles size={14}/> Your next chapter starts here</div><h2>Make your first impression count.</h2><p>Create a professional CV you’ll feel proud to send.</p><Link href="/builder" className="button white">Build my CV — it’s free <ArrowRight size={17}/></Link></section>
+    <footer><div><span><b>Resumely</b> — Build a CV that opens doors.</span><span><Link href="/templates">Templates</Link><Link href="/about">About</Link><Link href="/builder">Builder</Link></span></div><small>© 2026 Resumely. Your data stays yours.</small></footer>
+  </main>;
 }

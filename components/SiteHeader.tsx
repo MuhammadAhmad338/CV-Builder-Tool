@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link"; import { FileText, Menu, X } from "lucide-react"; import { useState } from "react";
+export function Logo() { return <Link href="/" className="logo"><span><FileText size={19}/></span>Resumely</Link>; }
+export default function SiteHeader() { const [open, setOpen] = useState(false); return <header className="site-header"><div className="nav-wrap"><Logo/><nav className={open ? "nav-links open" : "nav-links"} aria-label="Main navigation"><Link href="/templates">Templates</Link><Link href="/#features">Features</Link><Link href="/about">About</Link><Link href="/builder" className="button small">Build your CV <span>→</span></Link></nav><button className="menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button></div></header>; }

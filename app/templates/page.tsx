@@ -1,0 +1,2 @@
+import SiteHeader from "@/components/SiteHeader"; import TemplateGallery from "@/components/TemplateGallery";
+export default function TemplatesPage(){return <main><SiteHeader/><section className="page-hero"><span className="kicker">PROFESSIONAL TEMPLATES</span><h1>A style for every story.</h1><p>Every Resumely template is designed for clarity, easy scanning, and a professional first impression. Switch anytime without losing your work.</p></section><TemplateGallery/></main>}
