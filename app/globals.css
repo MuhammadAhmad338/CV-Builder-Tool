@@ -9,6 +9,8 @@
 @media(max-width:500px){.hero h1{font-size:46px}.hero-actions{flex-direction:column;gap:16px}.feature-grid{grid-template-columns:1fr}.section{padding:75px 24px}.workflow{padding-top:75px;padding-bottom:75px}.product-body{height:330px}.fake-page{padding:25px}.builder-download{font-size:0;gap:0}.builder-download svg{display:block}.cv-page{font-size:6px}.cv-head h1{font-size:18px}.cv-section{margin-top:11px}footer>div{flex-direction:column;gap:20px}}
 /* Corrective declaration for the decorative hero glow. */
 .hero-glow{filter:blur(35px)}
+/* Manrope is used for supporting copy, controls, and body text. */
+body{font-family:var(--font-body),Arial,sans-serif}
 
 /* Expanded CV template collection */
 .cv-executive{border-left:12px solid #17324d;padding-left:47px}
