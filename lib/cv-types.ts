@@ -1,4 +1,4 @@
-export type TemplateId = "ats" | "modern" | "classic" | "executive" | "minimal" | "creative" | "swiss" | "compact" | "elegant";
+export type TemplateId = "ats" | "modern" | "classic" | "executive" | "minimal" | "creative" | "swiss" | "compact" | "elegant" | "meridian" | "ledger" | "bloom" | "onyx" | "pulse" | "horizon" | "aurora" | "saffron" | "hunter" | "slate" | "editorial" | "cobalt";
 export interface PersonalInfo { fullName: string; title: string; email: string; phone: string; location: string; linkedin: string; github: string; website: string; }
 export interface Experience { id: string; role: string; company: string; location: string; start: string; end: string; current: boolean; description: string; }
 export interface Education { id: string; degree: string; institution: string; location: string; start: string; end: string; description: string; }

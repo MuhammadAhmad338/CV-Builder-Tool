@@ -10,6 +10,12 @@ const palette: Record<TemplateId, { accent: string; pale: string; ink: string }>
   minimal:{accent:"#525252",pale:"#f5f5f5",ink:"#262626"}, creative:{accent:"#e25e3f",pale:"#fff0eb",ink:"#243247"},
   swiss:{accent:"#d92d20",pale:"#202020",ink:"#202020"}, compact:{accent:"#344054",pale:"#f2f4f7",ink:"#273142"},
   elegant:{accent:"#713b69",pale:"#f7eff5",ink:"#41243d"},
+  meridian:{accent:"#167d78",pale:"#e5f5f3",ink:"#134e4a"}, ledger:{accent:"#183153",pale:"#edf1f6",ink:"#183153"},
+  bloom:{accent:"#9a6b78",pale:"#f5e9ec",ink:"#445f4a"}, onyx:{accent:"#111111",pale:"#111111",ink:"#111111"},
+  pulse:{accent:"#7c3aed",pale:"#f3e8ff",ink:"#312e81"}, horizon:{accent:"#2563a8",pale:"#e7f2fa",ink:"#163c67"},
+  aurora:{accent:"#7168ba",pale:"#f1effc",ink:"#413b79"}, saffron:{accent:"#b47509",pale:"#fff5dc",ink:"#523b13"},
+  hunter:{accent:"#36785a",pale:"#e8f3ed",ink:"#1e4936"}, slate:{accent:"#475467",pale:"#f2f4f7",ink:"#344054"},
+  editorial:{accent:"#564936",pale:"#f3efe8",ink:"#342d24"}, cobalt:{accent:"#175cd3",pale:"#eff4ff",ink:"#1849a9"},
 };
 
 const s = StyleSheet.create({
@@ -19,11 +25,22 @@ const s = StyleSheet.create({
   pageCreative:{borderTopWidth:11,borderTopColor:"#e25e3f",paddingLeft:50}, pageSwiss:{borderTopWidth:14,borderTopColor:"#d92d20",paddingTop:38},
   pageCompact:{paddingTop:32,paddingRight:38,paddingBottom:38,paddingLeft:38,fontSize:8,lineHeight:1.35},
   pageElegant:{fontFamily:"Times-Roman",borderTopWidth:8,borderTopColor:"#713b69",paddingTop:46,paddingRight:48,paddingLeft:48},
+  pageMeridian:{borderLeftWidth:9,borderLeftColor:"#167d78",paddingLeft:43}, pageLedger:{borderTopWidth:18,borderTopColor:"#183153",paddingTop:34},
+  pageBloom:{borderTopWidth:8,borderTopColor:"#9a6b78",paddingLeft:48}, pageOnyx:{borderTopWidth:15,borderTopColor:"#111111",paddingTop:34},
+  pagePulse:{borderTopWidth:10,borderTopColor:"#7c3aed",borderBottomWidth:10,borderBottomColor:"#f59e0b"}, pageHorizon:{borderTopWidth:25,borderTopColor:"#2563a8",paddingTop:32},
+  pageAurora:{borderTopWidth:10,borderTopColor:"#7c73c9"}, pageSaffron:{borderTopWidth:12,borderTopColor:"#d99316",paddingTop:35},
+  pageHunter:{borderLeftWidth:10,borderLeftColor:"#285943",paddingLeft:41}, pageSlate:{borderTopWidth:7,borderTopColor:"#667085"},
+  pageEditorial:{fontFamily:"Times-Roman",borderWidth:1,borderColor:"#c8bda9",margin:10,paddingTop:38,paddingRight:38,paddingBottom:40,paddingLeft:38},
+  pageCobalt:{borderTopWidth:8,borderTopColor:"#175cd3"},
   head:{marginBottom:17}, headCentered:{textAlign:"center",marginBottom:22}, headExecutive:{backgroundColor:"#f2f5f7",padding:14,marginBottom:14},
   headCompact:{borderBottomWidth:1.5,borderBottomColor:"#344054",paddingBottom:9,marginBottom:11},
+  headLedger:{borderBottomWidth:2,borderBottomColor:"#183153",paddingBottom:11}, headOnyx:{borderBottomWidth:3,borderBottomColor:"#111111",paddingBottom:11},
+  headHorizon:{backgroundColor:"#edf5fb",padding:13,marginBottom:14},
+  headSaffron:{borderBottomWidth:1.5,borderBottomColor:"#d99316",paddingBottom:10}, headEditorial:{borderBottomWidth:1,borderBottomColor:"#8c7a60",paddingBottom:12},
   name:{fontSize:24,fontFamily:"Helvetica-Bold",letterSpacing:-.45,lineHeight:1.1}, nameClassic:{fontFamily:"Times-Bold",textAlign:"center"},
   nameMinimal:{fontFamily:"Helvetica",fontSize:22,letterSpacing:.6}, nameCreative:{fontSize:27}, nameSwiss:{fontSize:28,letterSpacing:-1},
-  nameCompact:{fontSize:21}, nameElegant:{fontFamily:"Times-Roman",fontSize:26,fontWeight:400,textAlign:"center"},
+  nameCompact:{fontSize:21}, nameElegant:{fontFamily:"Times-Roman",fontSize:26,fontWeight:400,textAlign:"center"}, nameOnyx:{fontSize:27,textTransform:"uppercase",letterSpacing:-.8}, namePulse:{fontSize:27},
+  nameEditorial:{fontFamily:"Times-Roman",fontSize:27,fontWeight:400},
   role:{fontSize:10.5,marginTop:4}, roleUpper:{fontSize:8,textTransform:"uppercase",letterSpacing:1.4,marginTop:6}, roleItalic:{fontFamily:"Times-Italic",fontSize:10.5,marginTop:4},
   centerText:{textAlign:"center"},
   contact:{fontSize:7.5,color:"#667085",marginTop:7,lineHeight:1.4}, contactCentered:{textAlign:"center"},
@@ -31,6 +48,7 @@ const s = StyleSheet.create({
   sectionTitle:{fontSize:8,fontFamily:"Helvetica-Bold",textTransform:"uppercase",letterSpacing:1.15,borderBottomWidth:.65,paddingBottom:3,marginBottom:7},
   sectionTitleClassic:{fontFamily:"Times-Bold",textAlign:"center",borderTopWidth:.6,paddingTop:3,letterSpacing:1.7},
   sectionTitleMinimal:{borderBottomWidth:0,paddingBottom:0,letterSpacing:1.8}, sectionTitleSwiss:{borderBottomWidth:0,borderLeftWidth:4,paddingLeft:7,paddingTop:1,paddingBottom:1},
+  sectionTitleEditorial:{fontFamily:"Times-Bold",fontSize:10,textTransform:"none",letterSpacing:.2,borderBottomWidth:0}, sectionTitleCobalt:{borderBottomWidth:0,borderLeftWidth:4,paddingLeft:7,paddingTop:1,paddingBottom:1},
   sectionTitleCompact:{fontSize:7.5,paddingBottom:2,marginBottom:5}, sectionTitleElegant:{fontFamily:"Times-Bold",textAlign:"center",borderBottomWidth:0,letterSpacing:1.8},
   entry:{marginBottom:8}, entryCompact:{marginBottom:5}, row:{flexDirection:"row",alignItems:"flex-start"}, mainCol:{flexGrow:1,flexBasis:0,paddingRight:8},
   dateCol:{width:92,textAlign:"right",fontSize:7.5,color:"#667085",paddingTop:1}, itemTitle:{fontSize:9.7,fontFamily:"Helvetica-Bold",lineHeight:1.25},
@@ -45,14 +63,14 @@ const fmt=(v:string)=>{if(!v)return"";const[y,m]=v.split("-");return new Date(+y
 const safe=(v:string)=>{const clean=v.replace(/^https?:\/\//," ").trim().replace(/\/$/,"");return clean.length>36?`${clean.slice(0,33)}...`:clean};
 
 export default function CVPdf({data}:{data:CVData}) {
-  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const centered=classic||elegant;
-  const pageStyle=[s.page,t==="modern"?s.pageModern:{},classic?s.pageClassic:{},executive?s.pageExecutive:{},minimal?s.pageMinimal:{},creative?s.pageCreative:{},swiss?s.pageSwiss:{},compact?s.pageCompact:{},elegant?s.pageElegant:{}];
-  const headStyle=[s.head,centered?s.headCentered:{},executive?s.headExecutive:{},compact?s.headCompact:{}];
-  const nameStyle=[s.name,classic?s.nameClassic:{},minimal?s.nameMinimal:{},creative?s.nameCreative:{},swiss?s.nameSwiss:{},compact?s.nameCompact:{},elegant?s.nameElegant:{},{color:colors.ink}];
-  const roleStyle=[s.role,(minimal||swiss)?s.roleUpper:{},elegant?s.roleItalic:{},{color:colors.accent},centered?s.centerText:{}];
-  const sectionTitleStyle=[s.sectionTitle,classic?s.sectionTitleClassic:{},minimal?s.sectionTitleMinimal:{},swiss?s.sectionTitleSwiss:{},compact?s.sectionTitleCompact:{},elegant?s.sectionTitleElegant:{},{color:colors.accent,borderBottomColor:colors.accent}];
-  const bodyStyle=[s.body,compact?s.bodyCompact:{}]; const itemTitleStyle=[s.itemTitle,(classic||elegant)?s.classicItemTitle:{}]; const companyStyle=[s.company,(classic||elegant)?s.classicCompany:{}];
-  const skillStyle=[s.skill,{backgroundColor:colors.pale,color:t==="swiss"?"#ffffff":colors.accent},t==="ats"?s.skillPlain:{},swiss?s.skillSquare:{}];
+  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const meridian=t==="meridian"; const ledger=t==="ledger"; const bloom=t==="bloom"; const onyx=t==="onyx"; const pulse=t==="pulse"; const horizon=t==="horizon"; const aurora=t==="aurora"; const saffron=t==="saffron"; const hunter=t==="hunter"; const slate=t==="slate"; const editorial=t==="editorial"; const cobalt=t==="cobalt"; const centered=classic||elegant;
+  const pageStyle=[s.page,t==="modern"?s.pageModern:{},classic?s.pageClassic:{},executive?s.pageExecutive:{},minimal?s.pageMinimal:{},creative?s.pageCreative:{},swiss?s.pageSwiss:{},compact?s.pageCompact:{},elegant?s.pageElegant:{},meridian?s.pageMeridian:{},ledger?s.pageLedger:{},bloom?s.pageBloom:{},onyx?s.pageOnyx:{},pulse?s.pagePulse:{},horizon?s.pageHorizon:{},aurora?s.pageAurora:{},saffron?s.pageSaffron:{},hunter?s.pageHunter:{},slate?s.pageSlate:{},editorial?s.pageEditorial:{},cobalt?s.pageCobalt:{}];
+  const headStyle=[s.head,centered?s.headCentered:{},executive?s.headExecutive:{},compact?s.headCompact:{},ledger?s.headLedger:{},onyx?s.headOnyx:{},horizon?s.headHorizon:{},saffron?s.headSaffron:{},editorial?s.headEditorial:{}];
+  const nameStyle=[s.name,classic?s.nameClassic:{},minimal?s.nameMinimal:{},creative?s.nameCreative:{},swiss?s.nameSwiss:{},compact?s.nameCompact:{},elegant?s.nameElegant:{},onyx?s.nameOnyx:{},pulse?s.namePulse:{},editorial?s.nameEditorial:{},{color:colors.ink}];
+  const roleStyle=[s.role,(minimal||swiss||onyx)?s.roleUpper:{},elegant?s.roleItalic:{},{color:colors.accent},centered?s.centerText:{}];
+  const sectionTitleStyle=[s.sectionTitle,classic?s.sectionTitleClassic:{},minimal?s.sectionTitleMinimal:{},swiss?s.sectionTitleSwiss:{},compact?s.sectionTitleCompact:{},elegant?s.sectionTitleElegant:{},editorial?s.sectionTitleEditorial:{},cobalt?s.sectionTitleCobalt:{},{color:colors.accent,borderBottomColor:colors.accent,borderLeftColor:colors.accent}];
+  const bodyStyle=[s.body,compact?s.bodyCompact:{}]; const itemTitleStyle=[s.itemTitle,(classic||elegant||editorial)?s.classicItemTitle:{}]; const companyStyle=[s.company,(classic||elegant||editorial)?s.classicCompany:{}];
+  const skillStyle=[s.skill,{backgroundColor:colors.pale,color:(swiss||onyx)?"#ffffff":colors.accent},t==="ats"?s.skillPlain:{},(swiss||ledger||onyx||saffron||editorial)?s.skillSquare:{}];
   const p=data.personal; const contact=[p.email,p.phone,p.location,p.linkedin,p.github,p.website].filter(Boolean).map(safe).join("  |  ");
   const section=(title:string,children:React.ReactNode)=><View style={[s.section,compact?s.sectionCompact:{}]} minPresenceAhead={54}><Text style={sectionTitleStyle}>{title}</Text>{children}</View>;
   const entry=(key:string,title:string,dates?:string,subtitle?:string,description?:string,meta?:string)=><View key={key} style={[s.entry,compact?s.entryCompact:{}]} wrap={false}><View style={s.row}><View style={s.mainCol}><Text style={itemTitleStyle}>{title}</Text></View>{dates&&<Text style={s.dateCol}>{dates}</Text>}</View>{subtitle&&<Text style={companyStyle}>{subtitle}</Text>}{description&&<Text style={bodyStyle}>{description}</Text>}{meta&&<Text style={s.projectMeta}>{safe(meta)}</Text>}</View>;

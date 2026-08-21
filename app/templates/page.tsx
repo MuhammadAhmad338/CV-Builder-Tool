@@ -1,4 +1,6 @@
-import SiteHeader from "@/components/SiteHeader"; import TemplateGallery from "@/components/TemplateGallery";
+import SiteHeader from "@/components/SiteHeader"; 
+import TemplateGallery from "@/components/TemplateGallery";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Professional CV Templates", description: "Explore nine professional CV templates, including ATS-friendly, modern, executive, minimal, creative, and classic designs.", alternates: { canonical: "/templates" }, openGraph: { title: "Professional CV Templates | Resumely", description: "Choose a polished, ATS-friendly CV template and customize it in minutes.", url: "/templates" } };
-export default function TemplatesPage(){return <main><SiteHeader/><section className="page-hero"><span className="kicker">PROFESSIONAL TEMPLATES</span><h1>A style for every story.</h1><p>Every Resumely template is designed for clarity, easy scanning, and a professional first impression. Switch anytime without losing your work.</p></section><TemplateGallery/></main>}
+
+export const metadata: Metadata = { title: "21 Professional CV Templates", description: "Explore 21 professional CV templates across ATS-friendly, modern, executive, minimal, creative, and classic styles.", alternates: { canonical: "/templates" }, openGraph: { title: "21 Professional CV Templates | Resumely", description: "Choose a polished, ATS-friendly CV template and customize it in minutes.", url: "/templates" } };
+export default function TemplatesPage() { return <main><SiteHeader /><section className="page-hero"><span className="kicker">PROFESSIONAL TEMPLATES</span><h1>A style for every story.</h1><p>Every Resumely template is designed for clarity, easy scanning, and a professional first impression. Switch anytime without losing your work.</p></section><TemplateGallery /></main> }
