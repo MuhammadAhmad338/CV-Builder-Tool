@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { CVProvider } from "@/components/CVProvider";
 import { siteConfig } from "@/lib/site";
@@ -35,6 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col"><CVProvider>{children}</CVProvider></body>
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6961082973354940"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
