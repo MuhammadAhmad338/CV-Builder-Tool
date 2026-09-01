@@ -1,9 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from "lucide-react";
+"use client"
 import ReactMarkdown from "react-markdown";
 import type { CVData } from "@/lib/cv-types";
+import { useEffect, useRef, useState } from "react";
+import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from "lucide-react";
 
 type Message = { role: "user" | "assistant"; content: string };
 const starterPrompts = ["Review my CV", "Improve my summary", "Write a stronger achievement bullet"];
