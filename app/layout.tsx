@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import { CVProvider } from "@/components/CVProvider";
 import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const manrope = Manrope({
   variable: "--font-body",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
     >
+      <GoogleAnalytics gaId="G-LQB6FV4EFG" />
       <body className="min-h-full flex flex-col"><CVProvider>{children}</CVProvider></body>
     </html>
   );
