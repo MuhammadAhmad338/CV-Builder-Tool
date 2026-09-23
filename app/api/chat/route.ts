@@ -5,7 +5,7 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 const MODEL = "gemini-3.1-flash-lite";
 const MAX_MESSAGES = 12;
 const MAX_MESSAGE_LENGTH = 4_000;
-const SYSTEM_INSTRUCTION = `You are Resumely's friendly, practical CV coach.
+const SYSTEM_INSTRUCTION = `You are CVBuilder Tool's friendly, practical CV coach.
 Help the user improve the CV included in the conversation context. Give concise, specific advice and polished copy they can paste into their CV.
 
 Rules:
