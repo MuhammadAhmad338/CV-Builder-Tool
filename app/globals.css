@@ -181,3 +181,27 @@ body{font-family:var(--font-body),Arial,sans-serif}
 .store-badge small{margin:0;color:#c9ced8;font-size:7px;letter-spacing:.15px}
 .store-badge strong{font-size:13px;font-weight:600;letter-spacing:-.2px}
 @media(max-width:500px){.footer-main,.footer-bottom{align-items:flex-start;flex-direction:column;gap:20px}.store-links{width:100%;flex-wrap:wrap}.store-badge{flex:1}}
+
+/* Product polish */
+body{font-family:var(--font-body),Arial,sans-serif}
+::selection{background:#dcd9ff;color:#29217f}
+.hero-glow{filter:blur(35px)}
+.hero-kicker{margin-bottom:2px;box-shadow:0 8px 24px #4f46e510}
+.hero-product{transition:transform .3s ease,box-shadow .3s ease}
+.hero-product:hover{transform:translateY(-4px);box-shadow:0 36px 80px #29326b26}
+.feature-grid article{padding:20px;border:1px solid transparent;border-radius:16px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.feature-grid article:hover{background:#fbfaff;border-color:#e8e5ff;transform:translateY(-3px)}
+.feature-grid article i{transition:transform .2s ease}
+.feature-grid article:hover i{transform:rotate(-5deg) scale(1.06)}
+.workflow li{transition:padding-left .2s ease}
+.workflow li:hover{padding-left:8px}
+:focus-visible{outline:3px solid #9d96ff;outline-offset:3px}
+.builder-bar{box-shadow:0 1px 0 #ffffff,0 4px 18px #222b4508}
+.builder-nav>button{transition:background .18s ease,color .18s ease,transform .18s ease}
+.builder-nav>button:hover{background:#f0effb;color:#4438cc;transform:translateX(2px)}
+.editor-head{background:linear-gradient(180deg,#fff 76%,#ffffff00)}
+.field input,.field textarea,.skill-input input{transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.field input:hover,.field textarea:hover,.skill-input input:hover{border-color:#c9c6f5;background:#fdfdff}
+.entry-form{transition:border-color .18s ease,box-shadow .18s ease}
+.entry-form:focus-within{border-color:#b9b4f1;box-shadow:0 8px 22px #4f46e50c}
+.preview-pane{background:radial-gradient(circle at 50% 18%,#f8f8ff 0,#eef0f4 45%)}
