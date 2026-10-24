@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import { useCV } from "./CVProvider";
 import CVPreview from "./builder/CVPreview";
 import { TemplateId } from "@/lib/cv-types";
+import { ArrowRight, Check } from "lucide-react";
 
 type Category = "All" | "ATS" | "Professional" | "Modern" | "Creative" | "Simple";
 const templates:{id:TemplateId;name:string;category:Exclude<Category,"All">;description:string}[]=[

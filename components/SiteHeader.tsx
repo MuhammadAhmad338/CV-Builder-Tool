@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
+
 export function BrandIcon({ small = false }: { small?: boolean }) {
   return (
     <span className={small ? "brand-icon brand-icon-small" : "brand-icon"}>
@@ -10,6 +11,7 @@ export function BrandIcon({ small = false }: { small?: boolean }) {
     </span>
   );
 }
+
 export function Logo() {
   return (
     <Link href="/" className="logo">
@@ -18,6 +20,7 @@ export function Logo() {
     </Link>
   );
 }
+
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (

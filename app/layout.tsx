@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import { CVProvider } from "@/components/CVProvider";
-import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
 
 const manrope = Manrope({
   variable: "--font-body",
