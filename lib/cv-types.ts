@@ -1,25 +1,46 @@
-export type TemplateId =
-  | "ats"
-  | "modern"
-  | "classic"
-  | "executive"
-  | "minimal"
-  | "creative"
-  | "swiss"
-  | "compact"
-  | "elegant"
-  | "meridian"
-  | "ledger"
-  | "bloom"
-  | "onyx"
-  | "pulse"
-  | "horizon"
-  | "aurora"
-  | "saffron"
-  | "hunter"
-  | "slate"
-  | "editorial"
-  | "cobalt";
+export const templateIds = [
+  "ats",
+  "modern",
+  "classic",
+  "executive",
+  "minimal",
+  "creative",
+  "swiss",
+  "compact",
+  "elegant",
+  "meridian",
+  "ledger",
+  "bloom",
+  "onyx",
+  "pulse",
+  "horizon",
+  "aurora",
+  "saffron",
+  "hunter",
+  "slate",
+  "editorial",
+  "cobalt",
+  "clarity",
+  "scholar",
+  "precision",
+  "keystone",
+  "metro",
+  "sterling",
+] as const;
+export type TemplateId = (typeof templateIds)[number];
+/** Strict ATS templates: plain-text skills and standard section headings recruiters' parsers expect. */
+export const strictAtsTemplates: ReadonlySet<TemplateId> = new Set<TemplateId>([
+  "clarity",
+  "scholar",
+  "precision",
+  "keystone",
+  "metro",
+  "sterling",
+]);
+export const sectionTitles = (template: TemplateId) =>
+  strictAtsTemplates.has(template)
+    ? { summary: "Professional Summary", experience: "Work Experience", education: "Education", skills: "Skills", projects: "Projects", certifications: "Certifications" }
+    : { summary: "Profile", experience: "Experience", education: "Education", skills: "Skills", projects: "Selected projects", certifications: "Certifications" };
 export interface PersonalInfo {
   fullName: string;
   title: string;

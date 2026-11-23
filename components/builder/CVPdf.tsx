@@ -1,6 +1,6 @@
 "use client";
 import { Document, Font, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import { CVData, TemplateId } from "@/lib/cv-types";
+import { CVData, TemplateId, sectionTitles, strictAtsTemplates } from "@/lib/cv-types";
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -16,6 +16,43 @@ const palette: Record<TemplateId, { accent: string; pale: string; ink: string }>
   aurora:{accent:"#7168ba",pale:"#f1effc",ink:"#413b79"}, saffron:{accent:"#b47509",pale:"#fff5dc",ink:"#523b13"},
   hunter:{accent:"#36785a",pale:"#e8f3ed",ink:"#1e4936"}, slate:{accent:"#475467",pale:"#f2f4f7",ink:"#344054"},
   editorial:{accent:"#564936",pale:"#f3efe8",ink:"#342d24"}, cobalt:{accent:"#175cd3",pale:"#eff4ff",ink:"#1849a9"},
+  clarity:{accent:"#111827",pale:"#ffffff",ink:"#111827"}, scholar:{accent:"#111827",pale:"#ffffff",ink:"#111827"},
+  precision:{accent:"#1f3a5f",pale:"#ffffff",ink:"#1f3a5f"}, keystone:{accent:"#1f2937",pale:"#ffffff",ink:"#1f2937"},
+  metro:{accent:"#0f766e",pale:"#ffffff",ink:"#134e4a"}, sterling:{accent:"#7a2733",pale:"#ffffff",ink:"#3f1d24"},
+};
+
+// Strict ATS templates: single column, standard fonts, no fills, text-only accents.
+const atsVariants = {
+  clarity: StyleSheet.create({
+    page:{paddingTop:42,paddingRight:46,paddingLeft:46,color:"#1f2937"}, head:{},
+    name:{}, role:{fontFamily:"Helvetica-Bold",color:"#111827"}, contact:{color:"#374151"},
+    title:{fontSize:8.5,letterSpacing:.6,borderBottomWidth:1.2,paddingBottom:2,marginBottom:6},
+  }),
+  scholar: StyleSheet.create({
+    page:{fontFamily:"Times-Roman",paddingTop:46,paddingRight:50,paddingLeft:50,color:"#1f2937"}, head:{textAlign:"center"},
+    name:{fontFamily:"Times-Bold",fontSize:25,letterSpacing:0,textAlign:"center"}, role:{fontFamily:"Times-Italic",color:"#374151",textAlign:"center"}, contact:{textAlign:"center",color:"#374151"},
+    title:{fontFamily:"Times-Bold",fontSize:9,letterSpacing:1.4,borderBottomWidth:.8},
+  }),
+  precision: StyleSheet.create({
+    page:{color:"#1f2937"}, head:{borderBottomWidth:1.5,borderBottomColor:"#1f3a5f",paddingBottom:11},
+    name:{}, role:{}, contact:{},
+    title:{borderBottomWidth:0,paddingBottom:0,marginBottom:5,letterSpacing:1},
+  }),
+  keystone: StyleSheet.create({
+    page:{color:"#1f2937"}, head:{},
+    name:{textTransform:"uppercase",letterSpacing:.4}, role:{color:"#4b5563"}, contact:{},
+    title:{borderTopWidth:1,borderBottomWidth:1,borderTopColor:"#4b5563",borderBottomColor:"#4b5563",paddingTop:3,paddingBottom:3,letterSpacing:1.3},
+  }),
+  metro: StyleSheet.create({
+    page:{paddingTop:32,paddingRight:38,paddingBottom:38,paddingLeft:38,color:"#1f2937"}, head:{marginBottom:11},
+    name:{fontSize:21}, role:{}, contact:{},
+    title:{fontSize:7.5,paddingBottom:2,marginBottom:5,borderBottomColor:"#99c8c2"},
+  }),
+  sterling: StyleSheet.create({
+    page:{color:"#1f2937"}, head:{borderBottomWidth:1,borderBottomColor:"#7a2733",paddingBottom:11},
+    name:{fontFamily:"Times-Roman",fontSize:26,letterSpacing:0}, role:{}, contact:{},
+    title:{fontFamily:"Times-Bold",fontSize:10,textTransform:"none",letterSpacing:.2,borderBottomColor:"#d8c3c6",borderBottomWidth:.8},
+  }),
 };
 
 const s = StyleSheet.create({
@@ -63,25 +100,25 @@ const fmt=(v:string)=>{if(!v)return"";const[y,m]=v.split("-");return new Date(+y
 const safe=(v:string)=>{const clean=v.replace(/^https?:\/\//," ").trim().replace(/\/$/,"");return clean.length>36?`${clean.slice(0,33)}...`:clean};
 
 export default function CVPdf({data}:{data:CVData}) {
-  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const meridian=t==="meridian"; const ledger=t==="ledger"; const bloom=t==="bloom"; const onyx=t==="onyx"; const pulse=t==="pulse"; const horizon=t==="horizon"; const aurora=t==="aurora"; const saffron=t==="saffron"; const hunter=t==="hunter"; const slate=t==="slate"; const editorial=t==="editorial"; const cobalt=t==="cobalt"; const centered=classic||elegant;
-  const pageStyle=[s.page,t==="modern"?s.pageModern:{},classic?s.pageClassic:{},executive?s.pageExecutive:{},minimal?s.pageMinimal:{},creative?s.pageCreative:{},swiss?s.pageSwiss:{},compact?s.pageCompact:{},elegant?s.pageElegant:{},meridian?s.pageMeridian:{},ledger?s.pageLedger:{},bloom?s.pageBloom:{},onyx?s.pageOnyx:{},pulse?s.pagePulse:{},horizon?s.pageHorizon:{},aurora?s.pageAurora:{},saffron?s.pageSaffron:{},hunter?s.pageHunter:{},slate?s.pageSlate:{},editorial?s.pageEditorial:{},cobalt?s.pageCobalt:{}];
-  const headStyle=[s.head,centered?s.headCentered:{},executive?s.headExecutive:{},compact?s.headCompact:{},ledger?s.headLedger:{},onyx?s.headOnyx:{},horizon?s.headHorizon:{},saffron?s.headSaffron:{},editorial?s.headEditorial:{}];
-  const nameStyle=[s.name,classic?s.nameClassic:{},minimal?s.nameMinimal:{},creative?s.nameCreative:{},swiss?s.nameSwiss:{},compact?s.nameCompact:{},elegant?s.nameElegant:{},onyx?s.nameOnyx:{},pulse?s.namePulse:{},editorial?s.nameEditorial:{},{color:colors.ink}];
-  const roleStyle=[s.role,(minimal||swiss||onyx)?s.roleUpper:{},elegant?s.roleItalic:{},{color:colors.accent},centered?s.centerText:{}];
-  const sectionTitleStyle=[s.sectionTitle,classic?s.sectionTitleClassic:{},minimal?s.sectionTitleMinimal:{},swiss?s.sectionTitleSwiss:{},compact?s.sectionTitleCompact:{},elegant?s.sectionTitleElegant:{},editorial?s.sectionTitleEditorial:{},cobalt?s.sectionTitleCobalt:{},{color:colors.accent,borderBottomColor:colors.accent,borderLeftColor:colors.accent}];
-  const bodyStyle=[s.body,compact?s.bodyCompact:{}]; const itemTitleStyle=[s.itemTitle,(classic||elegant||editorial)?s.classicItemTitle:{}]; const companyStyle=[s.company,(classic||elegant||editorial)?s.classicCompany:{}];
+  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const meridian=t==="meridian"; const ledger=t==="ledger"; const bloom=t==="bloom"; const onyx=t==="onyx"; const pulse=t==="pulse"; const horizon=t==="horizon"; const aurora=t==="aurora"; const saffron=t==="saffron"; const hunter=t==="hunter"; const slate=t==="slate"; const editorial=t==="editorial"; const cobalt=t==="cobalt"; const centered=classic||elegant; const strictAts=strictAtsTemplates.has(t); const v=strictAts?atsVariants[t as keyof typeof atsVariants]:undefined; const dense=compact||t==="metro"; const titles=sectionTitles(t);
+  const pageStyle=[s.page,t==="modern"?s.pageModern:{},classic?s.pageClassic:{},executive?s.pageExecutive:{},minimal?s.pageMinimal:{},creative?s.pageCreative:{},swiss?s.pageSwiss:{},compact?s.pageCompact:{},elegant?s.pageElegant:{},meridian?s.pageMeridian:{},ledger?s.pageLedger:{},bloom?s.pageBloom:{},onyx?s.pageOnyx:{},pulse?s.pagePulse:{},horizon?s.pageHorizon:{},aurora?s.pageAurora:{},saffron?s.pageSaffron:{},hunter?s.pageHunter:{},slate?s.pageSlate:{},editorial?s.pageEditorial:{},cobalt?s.pageCobalt:{},v?.page??{}];
+  const headStyle=[s.head,centered?s.headCentered:{},executive?s.headExecutive:{},compact?s.headCompact:{},ledger?s.headLedger:{},onyx?s.headOnyx:{},horizon?s.headHorizon:{},saffron?s.headSaffron:{},editorial?s.headEditorial:{},v?.head??{}];
+  const nameStyle=[s.name,classic?s.nameClassic:{},minimal?s.nameMinimal:{},creative?s.nameCreative:{},swiss?s.nameSwiss:{},compact?s.nameCompact:{},elegant?s.nameElegant:{},onyx?s.nameOnyx:{},pulse?s.namePulse:{},editorial?s.nameEditorial:{},{color:colors.ink},v?.name??{}];
+  const roleStyle=[s.role,(minimal||swiss||onyx)?s.roleUpper:{},elegant?s.roleItalic:{},{color:colors.accent},centered?s.centerText:{},v?.role??{}];
+  const sectionTitleStyle=[s.sectionTitle,classic?s.sectionTitleClassic:{},minimal?s.sectionTitleMinimal:{},swiss?s.sectionTitleSwiss:{},compact?s.sectionTitleCompact:{},elegant?s.sectionTitleElegant:{},editorial?s.sectionTitleEditorial:{},cobalt?s.sectionTitleCobalt:{},{color:colors.accent,borderBottomColor:colors.accent,borderLeftColor:colors.accent},v?.title??{}];
+  const bodyStyle=[s.body,dense?s.bodyCompact:{}]; const itemTitleStyle=[s.itemTitle,(classic||elegant||editorial)?s.classicItemTitle:{}]; const companyStyle=[s.company,(classic||elegant||editorial)?s.classicCompany:{}];
   const skillStyle=[s.skill,{backgroundColor:colors.pale,color:(swiss||onyx)?"#ffffff":colors.accent},t==="ats"?s.skillPlain:{},(swiss||ledger||onyx||saffron||editorial)?s.skillSquare:{}];
   const p=data.personal; const contact=[p.email,p.phone,p.location,p.linkedin,p.github,p.website].filter(Boolean).map(safe).join("  |  ");
-  const section=(title:string,children:React.ReactNode)=><View style={[s.section,compact?s.sectionCompact:{}]} minPresenceAhead={54}><Text style={sectionTitleStyle}>{title}</Text>{children}</View>;
-  const entry=(key:string,title:string,dates?:string,subtitle?:string,description?:string,meta?:string)=><View key={key} style={[s.entry,compact?s.entryCompact:{}]} wrap={false}><View style={s.row}><View style={s.mainCol}><Text style={itemTitleStyle}>{title}</Text></View>{dates&&<Text style={s.dateCol}>{dates}</Text>}</View>{subtitle&&<Text style={companyStyle}>{subtitle}</Text>}{description&&<Text style={bodyStyle}>{description}</Text>}{meta&&<Text style={s.projectMeta}>{safe(meta)}</Text>}</View>;
+  const section=(title:string,children:React.ReactNode)=><View style={[s.section,dense?s.sectionCompact:{}]} minPresenceAhead={54}><Text style={sectionTitleStyle}>{title}</Text>{children}</View>;
+  const entry=(key:string,title:string,dates?:string,subtitle?:string,description?:string,meta?:string)=><View key={key} style={[s.entry,dense?s.entryCompact:{}]} wrap={false}><View style={s.row}><View style={s.mainCol}><Text style={itemTitleStyle}>{title}</Text></View>{dates&&<Text style={s.dateCol}>{dates}</Text>}</View>{subtitle&&<Text style={companyStyle}>{subtitle}</Text>}{description&&<Text style={bodyStyle}>{description}</Text>}{meta&&<Text style={s.projectMeta}>{safe(meta)}</Text>}</View>;
   return <Document title={`${p.fullName||"Professional"} CV`} author={p.fullName||"CVBuilder Tool"} subject="Curriculum Vitae"><Page size="A4" style={pageStyle} wrap>
-    <View style={headStyle}><Text style={nameStyle}>{p.fullName||"Your name"}</Text><Text style={roleStyle}>{p.title||"Professional title"}</Text><Text style={[s.contact,centered?s.contactCentered:{}]}>{contact}</Text></View>
-    {data.summary&&section("Profile",<Text style={bodyStyle}>{data.summary}</Text>)}
-    {!!data.experiences.length&&section("Experience",data.experiences.map(x=>entry(x.id,x.role||"Role",`${fmt(x.start)}${x.start?" - ":""}${x.current?"Present":fmt(x.end)}`,`${x.company}${x.location?` | ${x.location}`:""}`,x.description)))}
-    {!!data.education.length&&section("Education",data.education.map(x=>entry(x.id,x.degree||"Degree",`${fmt(x.start)}${x.start?" - ":""}${fmt(x.end)}`,`${x.institution}${x.location?` | ${x.location}`:""}`,x.description)))}
-    {!!data.skills.length&&section("Skills",<View style={s.skills}>{data.skills.map(x=><Text key={x} style={skillStyle}>{x}</Text>)}</View>)}
-    {!!data.projects.length&&section("Selected projects",data.projects.map(x=>entry(x.id,x.name||"Project",x.url?safe(x.url):undefined,undefined,x.description,[x.technologies,x.github].filter(Boolean).join(" | "))))}
-    {!!data.certifications.length&&section("Certifications",data.certifications.map(x=>entry(x.id,x.name||"Certification",fmt(x.date),x.organization,undefined,x.url)))}
+    <View style={headStyle}><Text style={nameStyle}>{p.fullName||"Your name"}</Text><Text style={roleStyle}>{p.title||"Professional title"}</Text><Text style={[s.contact,centered?s.contactCentered:{},v?.contact??{}]}>{contact}</Text></View>
+    {data.summary&&section(titles.summary,<Text style={bodyStyle}>{data.summary}</Text>)}
+    {!!data.experiences.length&&section(titles.experience,data.experiences.map(x=>entry(x.id,x.role||"Role",`${fmt(x.start)}${x.start?" - ":""}${x.current?"Present":fmt(x.end)}`,`${x.company}${x.location?` | ${x.location}`:""}`,x.description)))}
+    {!!data.education.length&&section(titles.education,data.education.map(x=>entry(x.id,x.degree||"Degree",`${fmt(x.start)}${x.start?" - ":""}${fmt(x.end)}`,`${x.institution}${x.location?` | ${x.location}`:""}`,x.description)))}
+    {!!data.skills.length&&section(titles.skills,strictAts?<Text style={bodyStyle}>{data.skills.join("  •  ")}</Text>:<View style={s.skills}>{data.skills.map(x=><Text key={x} style={skillStyle}>{x}</Text>)}</View>)}
+    {!!data.projects.length&&section(titles.projects,data.projects.map(x=>entry(x.id,x.name||"Project",x.url?safe(x.url):undefined,undefined,x.description,[x.technologies,x.github].filter(Boolean).join(" | "))))}
+    {!!data.certifications.length&&section(titles.certifications,data.certifications.map(x=>entry(x.id,x.name||"Certification",fmt(x.date),x.organization,undefined,x.url)))}
     <Text fixed style={s.footer} render={({pageNumber,totalPages})=>`${p.fullName||"CV"}  |  ${pageNumber} / ${totalPages}`}/>
   </Page></Document>;
 }

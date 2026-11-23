@@ -27,6 +27,7 @@ import {
   emptyEducation,
   emptyExperience,
   emptyProject,
+  templateIds,
 } from "@/lib/cv-types";
 import { BrandIcon } from "@/components/SiteHeader";
 import AIChat from "./AIChat";
@@ -558,31 +559,7 @@ export default function BuilderApp() {
           <div className="preview-toolbar">
             <b>Live preview</b>
             <div>
-              {(
-                [
-                  "ats",
-                  "modern",
-                  "classic",
-                  "executive",
-                  "minimal",
-                  "creative",
-                  "swiss",
-                  "compact",
-                  "elegant",
-                  "meridian",
-                  "ledger",
-                  "bloom",
-                  "onyx",
-                  "pulse",
-                  "horizon",
-                  "aurora",
-                  "saffron",
-                  "hunter",
-                  "slate",
-                  "editorial",
-                  "cobalt",
-                ] as const
-              ).map((t) => (
+              {templateIds.map((t) => (
                 <button
                   className={data.template === t ? "active" : ""}
                   key={t}

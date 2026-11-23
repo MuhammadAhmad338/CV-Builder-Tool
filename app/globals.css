@@ -2084,6 +2084,213 @@ body {
   }
 }
 
+/* Strict ATS templates - single column, standard fonts, no shading or graphics,
+   plain-text skills, standard section headings */
+.cv-clarity,
+.cv-scholar,
+.cv-precision,
+.cv-keystone,
+.cv-metro,
+.cv-sterling {
+  color: #1f2937;
+}
+.cv-clarity .cv-skills,
+.cv-scholar .cv-skills,
+.cv-precision .cv-skills,
+.cv-keystone .cv-skills,
+.cv-metro .cv-skills,
+.cv-sterling .cv-skills {
+  display: block;
+  color: #374151;
+}
+.cv-clarity .cv-skills span,
+.cv-scholar .cv-skills span,
+.cv-precision .cv-skills span,
+.cv-keystone .cv-skills span,
+.cv-metro .cv-skills span,
+.cv-sterling .cv-skills span {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.cv-clarity .cv-skills span:not(:last-child):after,
+.cv-scholar .cv-skills span:not(:last-child):after,
+.cv-precision .cv-skills span:not(:last-child):after,
+.cv-keystone .cv-skills span:not(:last-child):after,
+.cv-metro .cv-skills span:not(:last-child):after,
+.cv-sterling .cv-skills span:not(:last-child):after {
+  content: "  •  ";
+  white-space: pre;
+}
+
+/* Clarity - bold black headings with full-width rules */
+.cv-clarity {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 44px 48px;
+}
+.cv-clarity .cv-head h1,
+.cv-clarity .cv-head h3,
+.cv-clarity .cv-section > h2 {
+  color: #111827;
+}
+.cv-clarity .cv-head h3 {
+  font-weight: 600;
+}
+.cv-clarity .cv-section > h2 {
+  font-size: 8.5px;
+  letter-spacing: 0.6px;
+  border-bottom: 1.2px solid #111827;
+}
+
+/* Scholar - traditional serif, centered header */
+.cv-scholar {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  padding: 48px 52px;
+}
+.cv-scholar .cv-head {
+  text-align: center;
+}
+.cv-scholar .cv-head > div {
+  justify-content: center;
+}
+.cv-scholar .cv-head h1 {
+  font-family: inherit;
+  font-size: 25px;
+  letter-spacing: 0;
+  color: #111827;
+}
+.cv-scholar .cv-head h3 {
+  color: #374151;
+  font-style: italic;
+}
+.cv-scholar .cv-section > h2 {
+  font-family: inherit;
+  font-size: 9px;
+  color: #111827;
+  letter-spacing: 1.4px;
+  border-bottom: 0.8px solid #111827;
+}
+
+/* Precision - navy text accents and a header rule */
+.cv-precision {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cv-precision .cv-head {
+  border-bottom: 1.5px solid #1f3a5f;
+  padding-bottom: 12px;
+}
+.cv-precision .cv-head h1,
+.cv-precision .cv-head h3,
+.cv-precision .cv-section > h2 {
+  color: #1f3a5f;
+}
+.cv-precision .cv-section > h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+/* Keystone - charcoal headings framed by double rules */
+.cv-keystone {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cv-keystone .cv-head h1 {
+  color: #1f2937;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.cv-keystone .cv-head h3 {
+  color: #4b5563;
+}
+.cv-keystone .cv-section > h2 {
+  color: #1f2937;
+  border-top: 1px solid #4b5563;
+  border-bottom: 1px solid #4b5563;
+  padding: 3px 0;
+  letter-spacing: 1.3px;
+}
+
+/* Metro - dense teal layout for long careers */
+.cv-metro {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 36px 42px;
+  font-size: 7.3px;
+  line-height: 1.4;
+}
+.cv-metro .cv-head {
+  margin-bottom: 12px;
+}
+.cv-metro .cv-head h1 {
+  font-size: 21px;
+  color: #134e4a;
+}
+.cv-metro .cv-head h3,
+.cv-metro .cv-section > h2 {
+  color: #0f766e;
+}
+.cv-metro .cv-section {
+  margin-top: 10px;
+}
+.cv-metro .cv-section > h2 {
+  border-color: #99c8c2;
+  margin-bottom: 5px;
+  padding-bottom: 2px;
+}
+.cv-metro .cv-entry {
+  margin-bottom: 6px;
+}
+
+/* Sterling - serif headings in burgundy over a clean sans body */
+.cv-sterling {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cv-sterling .cv-head {
+  border-bottom: 1px solid #7a2733;
+  padding-bottom: 12px;
+}
+.cv-sterling .cv-head h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0;
+  color: #3f1d24;
+}
+.cv-sterling .cv-head h3 {
+  color: #7a2733;
+}
+.cv-sterling .cv-section > h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #7a2733;
+  font-size: 9.5px;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  border-bottom: 0.8px solid #d8c3c6;
+}
+
+@media (max-width: 760px) {
+  .cv-clarity,
+  .cv-scholar,
+  .cv-metro {
+    padding: 8vw;
+  }
+}
+
+.template-ats-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf3;
+  color: #067647;
+  font-size: 11px;
+  font-weight: 600;
+}
+
 /* Gemini-powered CV coach */
 .ai-chat {
   position: fixed;
