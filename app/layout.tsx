@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
-  keywords: ["CV builder", "resume builder", "free CV maker", "ATS friendly CV", "professional CV templates", "CV PDF download", "online resume builder"],
+  keywords: ["CV maker", "CV builder", "CV builder tool", "resume builder", "resume maker", "free CV maker", "free resume builder", "online CV builder", "ATS friendly CV", "CV templates", "resume templates"],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name, publisher: siteConfig.name, category: "Career tools",
   alternates: { canonical: "/" },

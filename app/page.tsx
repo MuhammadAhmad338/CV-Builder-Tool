@@ -76,6 +76,16 @@ const faqs = [
     answer:
       "Choose a template in the builder and select Download PDF. CVBuilder Tool creates a polished A4 PDF ready for applications.",
   },
+  {
+    question: "Is CVBuilder Tool a CV maker or a resume builder?",
+    answer:
+      "Both. CVBuilder Tool works as a CV maker for UK, European and international applications and as a resume builder for US and Canadian jobs. The templates suit either document, so you can create a CV or a resume from the same details.",
+  },
+  {
+    question: "What is the best free CV builder?",
+    answer:
+      "The best free CV builder lets you download your finished CV without paying, offers ATS-friendly templates and keeps your data private. CVBuilder Tool does all three: no account, no watermark, no paywall at download, and your details stay in your browser.",
+  },
 ];
 
 const jsonLd = {
@@ -84,6 +94,7 @@ const jsonLd = {
     {
       "@type": "WebApplication",
       name: "CVBuilder Tool",
+      alternateName: ["CV Builder Tool", "CV Maker", "Free CV Builder", "Resume Builder"],
       url: siteConfig.url,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Any",
@@ -94,6 +105,8 @@ const jsonLd = {
         "Real-time CV preview",
         "PDF downloads",
         "Local browser storage",
+        "Free CV maker",
+        "Free resume builder",
       ],
     },
     {
@@ -119,16 +132,16 @@ export default function Home() {
       <SiteHeader />
       <section className="hero">
         <div className="eyebrow hero-kicker">
-          <Sparkles size={14} /> A calmer way to build your CV
+          <Sparkles size={14} /> Free CV maker &amp; resume builder
         </div>
         <h1>
-          Create a CV that
+          The free CV builder
           <br />
-          <em>opens doors.</em>
+          <em>that opens doors.</em>
         </h1>
         <p>
-          Build a clean, ATS-friendly CV with professional templates, real-time
-          editing, and instant PDF downloads.
+          Make a clean, ATS-friendly CV or resume in minutes with professional
+          templates, real-time editing and instant PDF downloads.
         </p>
         <div className="hero-actions">
           <Link href="/builder" className="button">
@@ -272,6 +285,59 @@ export default function Home() {
           </li>
         </ol>
       </section>
+      <section className="seo-copy">
+        <div className="section-heading">
+          <span>FREE ONLINE CV MAKER</span>
+          <h2>One tool for your CV and your resume.</h2>
+        </div>
+        <div className="seo-copy-grid">
+          <div>
+            <h3>A CV maker that does the formatting for you</h3>
+            <p>
+              CVBuilder Tool is a free online CV maker. You add your experience,
+              education and skills in simple guided sections, and the CV builder
+              lays everything out on the page with consistent spacing, clear
+              headings and professional typography. There&rsquo;s no fighting
+              with margins in a word processor.
+            </p>
+            <p>
+              Choose from{" "}
+              <Link href="/templates">27 professional CV templates</Link>,
+              covering ATS-friendly, modern, executive, minimal, creative and
+              classic styles, and switch between them at any time without
+              retyping a word.
+            </p>
+          </div>
+          <div>
+            <h3>A resume builder for US and Canadian jobs</h3>
+            <p>
+              Applying in North America? The same tool works as a{" "}
+              <Link href="/resume-builder">free resume builder</Link>. Keep it
+              to one or two pages, lead with quantified achievements and
+              download a polished resume PDF ready to upload to any job board
+              or applicant tracking system.
+            </p>
+            <p>
+              Not sure which you need? Read{" "}
+              <Link href="/guides/cv-vs-resume">CV vs resume: what&rsquo;s the difference</Link>{" "}
+              or our step-by-step guide on{" "}
+              <Link href="/guides/how-to-write-a-cv">how to write a CV</Link>.
+            </p>
+          </div>
+          <div>
+            <h3>Free, private, with no sign-up</h3>
+            <p>
+              Many CV builders let you write for free, then charge at download.
+              CVBuilder Tool doesn&rsquo;t. Building, previewing and downloading
+              your CV are all free, with no account and no watermark.
+            </p>
+            <p>
+              Your details are saved in your own browser rather than on our
+              servers, so your career history stays private.
+            </p>
+          </div>
+        </div>
+      </section>
       <section className="faq-section">
         <div className="section-heading">
           <span>COMMON QUESTIONS</span>
@@ -309,6 +375,7 @@ export default function Home() {
           </span>
           <nav className="footer-links" aria-label="Footer navigation">
             <Link href="/templates">Templates</Link>
+            <Link href="/resume-builder">Resume Builder</Link>
             <Link href="/guides">CV Guides</Link>
             <Link href="/about">About</Link>
             <Link href="/builder">Builder</Link>

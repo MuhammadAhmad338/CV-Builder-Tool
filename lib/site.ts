@@ -3,7 +3,7 @@ export const siteConfig = {
   url: (
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.cvbuildertool.com"
   ).replace(/\/$/, ""),
-  title: "CVBuilder Tool — Free Online CV Builder",
+  title: "Free CV Maker & Resume Builder | CVBuilder Tool",
   description:
-    "Create a professional, ATS-friendly CV with polished templates, real-time editing, and instant PDF downloads. Free and private—no sign-up required.",
+    "Free CV maker and resume builder. Create a professional, ATS-friendly CV or resume with 27 templates, live preview and instant PDF download. No sign-up.",
 };
