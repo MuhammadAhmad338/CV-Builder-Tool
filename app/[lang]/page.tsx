@@ -221,9 +221,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </p>
             <p>
               {t.seo2p2.before}
-              <Link href="/guides/cv-vs-resume">{t.seo2p2.link1}</Link>
+              <Link href={href("/guides/cv-vs-resume")}>{t.seo2p2.link1}</Link>
               {t.seo2p2.middle}
-              <Link href="/guides/how-to-write-a-cv">{t.seo2p2.link2}</Link>
+              <Link href={href("/guides/how-to-write-a-cv")}>{t.seo2p2.link2}</Link>
               {t.seo2p2.after}
             </p>
           </div>
@@ -270,7 +270,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <nav className="footer-links" aria-label={f.nav}>
             <Link href={href("/templates")}>{f.templates}</Link>
             <Link href={href("/resume-builder")}>{f.resumeBuilder}</Link>
-            <Link href="/guides">{f.guides}</Link>
+            <Link href={href("/guides")}>{f.guides}</Link>
             <Link href={href("/about")}>{f.about}</Link>
             <Link href={href("/builder")}>{f.builder}</Link>
           </nav>
@@ -278,25 +278,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="footer-bottom">
           <small>{f.rights}</small>
           <div className="store-links" aria-label={f.storeLinks}>
-            <a
-              href="https://apps.apple.com/us/search?term=CVBuilder%20Tool"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="store-badge"
-              aria-label={f.appStoreLabel}
-            >
-              <svg
-                className="store-icon store-icon-apple"
-                viewBox="0 0 384 512"
-                aria-hidden="true"
-              >
-                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.7-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.8-89-61.6-91.9ZM261.4 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3Z" />
-              </svg>
-              <span>
-                <small>{f.appStoreSmall}</small>
-                <strong>App Store</strong>
-              </span>
-            </a>
             <a
               href="https://play.google.com/store/search?q=CVBuilder%20Tool&amp;c=apps"
               target="_blank"

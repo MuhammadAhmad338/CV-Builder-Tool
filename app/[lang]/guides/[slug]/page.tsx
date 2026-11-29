@@ -5,30 +5,32 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
-import { getGuide, guides } from "@/lib/guides";
+import { getGuide, getGuides, guides } from "@/lib/guides";
 import { siteConfig } from "@/lib/site";
+import { format, getDictionary } from "@/lib/dictionaries";
+import { hasLocale, htmlLang, languageAlternates, localePath, ogLocale } from "@/lib/i18n";
 
 export const dynamicParams = false;
 
-// Guides are English-only: proxy.ts redirects /{locale}/guides/* to the English URL,
-// and GuidePage returns 404 for any other language. (Returning [] here for non-English
-// parents makes Next skip the route entirely, so every language gets the slugs.)
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[slug]">): Promise<Metadata> {
-  const guide = getGuide((await params).slug);
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) return {};
+  const guide = await getGuide(slug, lang);
   if (!guide) return {};
-  const url = `/guides/${guide.slug}`;
+  const path = `/guides/${guide.slug}`;
   return {
     title: guide.title,
     description: guide.description,
     keywords: guide.keywords,
-    alternates: { canonical: url },
+    alternates: languageAlternates(lang, path),
     openGraph: {
       type: "article",
-      url,
+      url: localePath(lang, path),
+      locale: ogLocale[lang],
       title: guide.title,
       description: guide.description,
       publishedTime: guide.published,
@@ -38,17 +40,21 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   };
 }
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const formatDate = (iso: string, locale: string) =>
+  new Date(iso).toLocaleDateString(locale === "en" ? "en-GB" : locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
   const { lang, slug } = await params;
-  if (lang !== "en") notFound();
-  const guide = getGuide(slug);
+  if (!hasLocale(lang)) notFound();
+  const all = await getGuides(lang);
+  const guide = all.find((g) => g.slug === slug);
   if (!guide) notFound();
+  const t = (await getDictionary(lang)).guidesPage;
+  const href = (path: string) => localePath(lang, path);
+  const abs = (path: string) => `${siteConfig.url}${href(path) === "/" ? "" : href(path)}`;
 
-  const url = `${siteConfig.url}/guides/${guide.slug}`;
-  const related = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const url = abs(`/guides/${guide.slug}`);
+  const related = all.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -59,6 +65,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
         description: guide.description,
         url,
         mainEntityOfPage: url,
+        inLanguage: lang,
         datePublished: guide.published,
         dateModified: guide.updated,
         keywords: guide.keywords.join(", "),
@@ -69,8 +76,8 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${siteConfig.url}/guides` },
+          { "@type": "ListItem", position: 1, name: t.home, item: abs("/") },
+          { "@type": "ListItem", position: 2, name: t.guides, item: abs("/guides") },
           { "@type": "ListItem", position: 3, name: guide.headline, item: url },
         ],
       },
@@ -98,13 +105,13 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
       <SiteHeader />
       <section className="page-hero guide-hero">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> <span>/</span> <Link href="/guides">Guides</Link>
+          <Link href={href("/")}>{t.home}</Link> <span>/</span> <Link href={href("/guides")}>{t.guides}</Link>
         </nav>
         <span className="kicker">{guide.category.toUpperCase()}</span>
         <h1>{guide.headline}</h1>
         <p>{guide.description}</p>
         <small className="guide-meta">
-          Updated <time dateTime={guide.updated}>{formatDate(guide.updated)}</time> · {guide.readingMinutes} min read
+          {t.updated} <time dateTime={guide.updated}>{formatDate(guide.updated, htmlLang[lang])}</time> · {format(t.minRead, { n: guide.readingMinutes })}
         </small>
       </section>
 
@@ -113,7 +120,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
           remarkPlugins={[remarkGfm]}
           components={{
             a: ({ href = "", children }) =>
-              href.startsWith("/") ? <Link href={href}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>,
+              href.startsWith("/") ? <Link href={localePath(lang, href)}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>,
           }}
         >
           {guide.body}
@@ -121,7 +128,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
 
         {guide.faqs?.length ? (
           <>
-            <h2>Frequently asked questions</h2>
+            <h2>{t.faqTitle}</h2>
             <div className="faq-list guide-faqs">
               {guide.faqs.map((faq) => (
                 <details key={faq.question}>
@@ -137,21 +144,21 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
         ) : null}
 
         <div className="guide-cta">
-          <h2>Ready to build your CV?</h2>
-          <p>Free, ATS-friendly templates, a live preview and instant PDF download. No sign-up needed.</p>
-          <Link href="/builder" className="button">
-            Create my CV <ArrowRight size={16} />
+          <h2>{t.ctaTitle}</h2>
+          <p>{t.ctaText}</p>
+          <Link href={href("/builder")} className="button">
+            {t.ctaButton} <ArrowRight size={16} />
           </Link>
         </div>
       </article>
 
       <section className="guide-grid related">
-        <h2>More CV guides</h2>
+        <h2>{t.related}</h2>
         {related.map((g) => (
           <article key={g.slug} className="guide-card">
-            <span className="guide-meta">{g.category} · {g.readingMinutes} min read</span>
+            <span className="guide-meta">{g.category} · {format(t.minRead, { n: g.readingMinutes })}</span>
             <h3>
-              <Link href={`/guides/${g.slug}`}>{g.headline}</Link>
+              <Link href={href(`/guides/${g.slug}`)}>{g.headline}</Link>
             </h3>
             <p>{g.description}</p>
           </article>

@@ -3,47 +3,60 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock3 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
-import { guides } from "@/lib/guides";
+import { getGuides } from "@/lib/guides";
 import { siteConfig } from "@/lib/site";
+import { format, getDictionary } from "@/lib/dictionaries";
+import { hasLocale, languageAlternates, localePath } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "CV Writing Guides & Career Advice",
-  description:
-    "Free, practical CV writing guides: how to write a CV, choose the best CV format, beat applicant tracking systems and write a personal statement that gets read.",
-  alternates: { canonical: "/guides" },
-  openGraph: {
-    title: `CV Writing Guides & Career Advice | ${siteConfig.name}`,
-    description: "Practical, no-nonsense advice to help you write a CV that gets interviews.",
-    url: "/guides",
-  },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      name: "CV Writing Guides",
-      url: `${siteConfig.url}/guides`,
-      description: metadata.description,
-      hasPart: guides.map((g) => ({
-        "@type": "Article",
-        headline: g.title,
-        url: `${siteConfig.url}/guides/${g.slug}`,
-      })),
+export async function generateMetadata({ params }: PageProps<"/[lang]/guides">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const t = (await getDictionary(lang)).guidesPage;
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: languageAlternates(lang, "/guides"),
+    openGraph: {
+      title: `${t.metaTitle} | ${siteConfig.name}`,
+      description: t.ogDescription,
+      url: localePath(lang, "/guides"),
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-        { "@type": "ListItem", position: 2, name: "Guides", item: `${siteConfig.url}/guides` },
-      ],
-    },
-  ],
-};
+  };
+}
 
 export default async function GuidesPage({ params }: PageProps<"/[lang]/guides">) {
-  if ((await params).lang !== "en") notFound();
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const t = (await getDictionary(lang)).guidesPage;
+  const guides = await getGuides(lang);
+  const href = (path: string) => localePath(lang, path);
+  const abs = (path: string) => `${siteConfig.url}${href(path) === "/" ? "" : href(path)}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: t.metaTitle,
+        url: abs("/guides"),
+        inLanguage: lang,
+        description: t.metaDescription,
+        hasPart: guides.map((g) => ({
+          "@type": "Article",
+          headline: g.title,
+          url: abs(`/guides/${g.slug}`),
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.home, item: abs("/") },
+          { "@type": "ListItem", position: 2, name: t.guides, item: abs("/guides") },
+        ],
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -52,25 +65,22 @@ export default async function GuidesPage({ params }: PageProps<"/[lang]/guides">
       />
       <SiteHeader />
       <section className="page-hero">
-        <span className="kicker">CV GUIDES</span>
-        <h1>Advice that gets you hired.</h1>
-        <p>
-          Practical, no-nonsense guides to writing a CV that gets read: from
-          structure and formatting to keywords and personal statements.
-        </p>
+        <span className="kicker">{t.kicker}</span>
+        <h1>{t.title}</h1>
+        <p>{t.lead}</p>
       </section>
       <section className="guide-grid">
         {guides.map((g) => (
           <article key={g.slug} className="guide-card">
             <span className="guide-meta">
-              {g.category} · <Clock3 size={12} /> {g.readingMinutes} min read
+              {g.category} · <Clock3 size={12} /> {format(t.minRead, { n: g.readingMinutes })}
             </span>
             <h2>
-              <Link href={`/guides/${g.slug}`}>{g.headline}</Link>
+              <Link href={href(`/guides/${g.slug}`)}>{g.headline}</Link>
             </h2>
             <p>{g.description}</p>
             <span className="text-link strong" aria-hidden="true">
-              Read guide <ArrowRight size={15} />
+              {t.readGuide} <ArrowRight size={15} />
             </span>
           </article>
         ))}

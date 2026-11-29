@@ -12,13 +12,14 @@ import {
   FolderKanban,
   GraduationCap,
   LayoutTemplate,
+  LoaderCircle,
   PenLine,
   Plus,
   RotateCcw,
   Sparkles,
   Trash2,
   UserRound,
-  Wrench,
+  Wrench
 } from "lucide-react";
 import { useCV } from "@/components/CVProvider";
 import CVPreview from "./CVPreview";
@@ -38,7 +39,8 @@ import { cvLocale } from "@/lib/i18n";
 function PdfLoading() {
   const { dict } = useI18n();
   return (
-    <button className="button builder-download" disabled>
+    <button className="button builder-download" disabled aria-label={dict.builder.preparing}>
+      <LoaderCircle className="spin" size={16} />
       {dict.builder.preparing}
     </button>
   );

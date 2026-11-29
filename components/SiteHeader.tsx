@@ -2,10 +2,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { Globe, Menu, X } from "lucide-react";
 import { useI18n } from "./I18nProvider";
-import { type Locale, isEnglishOnlyPath, localeNames, localePath, locales, splitLocale } from "@/lib/i18n";
+import { Globe, Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { type Locale, localeNames, localePath, locales, splitLocale } from "@/lib/i18n";
 
 export function BrandIcon({ small = false }: { small?: boolean }) {
   return (
@@ -32,9 +32,7 @@ export function LanguageSwitcher() {
   const router = useRouter();
   const change = (next: Locale) => {
     const { path } = splitLocale(pathname);
-    // Guides only exist in English; send other languages to their home page instead.
-    const target = next !== "en" && isEnglishOnlyPath(path) ? "/" : path;
-    router.push(localePath(next, target));
+    router.push(localePath(next, path));
   };
   return (
     <label className="lang-switch">
@@ -69,7 +67,7 @@ export default function SiteHeader() {
           <Link onClick={() => setOpen(false)} href={`${href("/")}#features`}>
             {t.features}
           </Link>
-          <Link onClick={() => setOpen(false)} href="/guides">
+          <Link onClick={() => setOpen(false)} href={href("/guides")}>
             {t.guides}
           </Link>
           <Link onClick={() => setOpen(false)} href={href("/about")}>

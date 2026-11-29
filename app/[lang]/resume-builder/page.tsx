@@ -130,11 +130,11 @@ export default async function ResumeBuilderPage({ params }: PageProps<"/[lang]/r
         </ul>
         <p>
           {t.more.before}
-          <Link href="/guides/ats-friendly-cv">{t.more.link1}</Link>
+          <Link href={href("/guides/ats-friendly-cv")}>{t.more.link1}</Link>
           {t.more.sep1}
-          <Link href="/guides/cv-format">{t.more.link2}</Link>
+          <Link href={href("/guides/cv-format")}>{t.more.link2}</Link>
           {t.more.sep2}
-          <Link href="/guides/cv-vs-resume">{t.more.link3}</Link>
+          <Link href={href("/guides/cv-vs-resume")}>{t.more.link3}</Link>
           {t.more.after}
         </p>
 

@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n";
+
 export type Guide = {
   slug: string;
   title: string;
@@ -484,6 +486,28 @@ Write your personal statement last, after the rest of your CV. By then you'll kn
   },
 ];
 
-export function getGuide(slug: string) {
-  return guides.find((g) => g.slug === slug);
+export type GuideSlug = "how-to-write-a-cv" | "cv-vs-resume" | "ats-friendly-cv" | "cv-format" | "cv-personal-statement";
+
+/** The parts of a guide that are translated; dates, slug and reading time come from the English original. */
+export type GuideText = Pick<Guide, "title" | "headline" | "description" | "keywords" | "category" | "body" | "faqs">;
+export type GuideTranslations = Record<GuideSlug, GuideText>;
+
+const translations: Record<Exclude<Locale, "en">, () => Promise<GuideTranslations>> = {
+  zh: () => import("./guide-translations/zh").then((m) => m.default),
+  hi: () => import("./guide-translations/hi").then((m) => m.default),
+  es: () => import("./guide-translations/es").then((m) => m.default),
+  fr: () => import("./guide-translations/fr").then((m) => m.default),
+  ar: () => import("./guide-translations/ar").then((m) => m.default),
+  de: () => import("./guide-translations/de").then((m) => m.default),
+};
+
+/** All guides in the given language, in the same order as the English list. */
+export async function getGuides(locale: Locale = "en"): Promise<Guide[]> {
+  if (locale === "en") return guides;
+  const t = await translations[locale]();
+  return guides.map((g) => ({ ...g, ...t[g.slug as GuideSlug] }));
+}
+
+export async function getGuide(slug: string, locale: Locale = "en") {
+  return (await getGuides(locale)).find((g) => g.slug === slug);
 }

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, hasLocale, isEnglishOnlyPath } from "@/lib/i18n";
+import { defaultLocale, hasLocale } from "@/lib/i18n";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -13,15 +13,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (first && hasLocale(first)) {
-    // Guides are English-only: /de/guides/x → /guides/x.
-    if (isEnglishOnlyPath(restPath)) {
-      const url = request.nextUrl.clone();
-      url.pathname = restPath;
-      return NextResponse.redirect(url);
-    }
-    return NextResponse.next();
-  }
+  if (first && hasLocale(first)) return NextResponse.next();
 
   // Everything else is English, served from app/[lang] with lang = "en".
   const url = request.nextUrl.clone();

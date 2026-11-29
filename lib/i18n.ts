@@ -40,15 +40,12 @@ export const ogLocale: Record<Locale, string> = {
 
 export const dir = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
 
-/** Pages that exist in every language. Guides are English-only. */
-export const translatedPaths = ["/", "/builder", "/templates", "/resume-builder", "/about"] as const;
-
-export const isEnglishOnlyPath = (path: string) =>
-  path === "/guides" || path.startsWith("/guides/");
+/** Top-level pages; every one, including each guide under /guides, exists in all locales. */
+export const translatedPaths = ["/", "/builder", "/templates", "/resume-builder", "/about", "/guides"] as const;
 
 /** English keeps the unprefixed URLs; every other language lives under /{locale}. */
 export function localePath(locale: Locale, path: string): string {
-  if (locale === defaultLocale || isEnglishOnlyPath(path.split(/[?#]/)[0])) return path;
+  if (locale === defaultLocale) return path;
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
