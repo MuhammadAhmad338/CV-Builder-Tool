@@ -37,6 +37,9 @@ export default function SiteHeader() {
           <Link onClick={() => setOpen(false)} href="/#features">
             Features
           </Link>
+          <Link onClick={() => setOpen(false)} href="/guides">
+            Guides
+          </Link>
           <Link onClick={() => setOpen(false)} href="/about">
             About
           </Link>

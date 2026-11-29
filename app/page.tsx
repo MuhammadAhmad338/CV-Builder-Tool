@@ -309,6 +309,7 @@ export default function Home() {
           </span>
           <nav className="footer-links" aria-label="Footer navigation">
             <Link href="/templates">Templates</Link>
+            <Link href="/guides">CV Guides</Link>
             <Link href="/about">About</Link>
             <Link href="/builder">Builder</Link>
           </nav>
