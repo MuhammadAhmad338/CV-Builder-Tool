@@ -37,10 +37,52 @@ export const strictAtsTemplates: ReadonlySet<TemplateId> = new Set<TemplateId>([
   "metro",
   "sterling",
 ]);
-export const sectionTitles = (template: TemplateId) =>
-  strictAtsTemplates.has(template)
-    ? { summary: "Professional Summary", experience: "Work Experience", education: "Education", skills: "Skills", projects: "Projects", certifications: "Certifications" }
-    : { summary: "Profile", experience: "Experience", education: "Education", skills: "Skills", projects: "Selected projects", certifications: "Certifications" };
+/** Languages the CV document itself can be written in (the PDF's built-in fonts are Latin-only). */
+export type CvLang = "en" | "es" | "fr" | "de";
+
+type SectionTitles = { summary: string; experience: string; education: string; skills: string; projects: string; certifications: string };
+
+const cvText: Record<CvLang, {
+  ats: SectionTitles; regular: SectionTitles; present: string; yourName: string; professionalTitle: string;
+  role: string; degree: string; project: string; certification: string; subject: string;
+}> = {
+  en: {
+    ats: { summary: "Professional Summary", experience: "Work Experience", education: "Education", skills: "Skills", projects: "Projects", certifications: "Certifications" },
+    regular: { summary: "Profile", experience: "Experience", education: "Education", skills: "Skills", projects: "Selected projects", certifications: "Certifications" },
+    present: "Present", yourName: "Your name", professionalTitle: "Professional title",
+    role: "Role", degree: "Degree", project: "Project", certification: "Certification", subject: "Curriculum Vitae",
+  },
+  es: {
+    ats: { summary: "Perfil profesional", experience: "Experiencia laboral", education: "Formación", skills: "Habilidades", projects: "Proyectos", certifications: "Certificaciones" },
+    regular: { summary: "Perfil", experience: "Experiencia", education: "Formación", skills: "Habilidades", projects: "Proyectos destacados", certifications: "Certificaciones" },
+    present: "Actualidad", yourName: "Tu nombre", professionalTitle: "Título profesional",
+    role: "Puesto", degree: "Título", project: "Proyecto", certification: "Certificación", subject: "Currículum vitae",
+  },
+  fr: {
+    ats: { summary: "Profil professionnel", experience: "Expérience professionnelle", education: "Formation", skills: "Compétences", projects: "Projets", certifications: "Certifications" },
+    regular: { summary: "Profil", experience: "Expérience", education: "Formation", skills: "Compétences", projects: "Projets choisis", certifications: "Certifications" },
+    present: "Aujourd’hui", yourName: "Votre nom", professionalTitle: "Titre professionnel",
+    role: "Poste", degree: "Diplôme", project: "Projet", certification: "Certification", subject: "Curriculum vitae",
+  },
+  de: {
+    ats: { summary: "Berufsprofil", experience: "Berufserfahrung", education: "Ausbildung", skills: "Kenntnisse", projects: "Projekte", certifications: "Zertifikate" },
+    regular: { summary: "Profil", experience: "Berufserfahrung", education: "Ausbildung", skills: "Kenntnisse", projects: "Ausgewählte Projekte", certifications: "Zertifikate" },
+    present: "heute", yourName: "Ihr Name", professionalTitle: "Berufsbezeichnung",
+    role: "Position", degree: "Abschluss", project: "Projekt", certification: "Zertifikat", subject: "Lebenslauf",
+  },
+};
+
+export const sectionTitles = (template: TemplateId, lang: CvLang = "en") =>
+  strictAtsTemplates.has(template) ? cvText[lang].ats : cvText[lang].regular;
+
+export const cvLabels = (lang: CvLang = "en") => cvText[lang];
+
+/** Formats a "YYYY-MM" value as e.g. "Mar 2022" / "März 2022". */
+export const formatMonth = (value: string, lang: CvLang = "en") => {
+  if (!value) return "";
+  const [y, m] = value.split("-");
+  return new Date(Number(y), Number(m) - 1).toLocaleString(lang, { month: "short", year: "numeric" });
+};
 export interface PersonalInfo {
   fullName: string;
   title: string;

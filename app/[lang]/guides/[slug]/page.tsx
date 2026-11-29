@@ -10,11 +10,14 @@ import { siteConfig } from "@/lib/site";
 
 export const dynamicParams = false;
 
+// Guides are English-only: proxy.ts redirects /{locale}/guides/* to the English URL,
+// and GuidePage returns 404 for any other language. (Returning [] here for non-English
+// parents makes Next skip the route entirely, so every language gets the slugs.)
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[slug]">): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
   const url = `/guides/${guide.slug}`;
@@ -38,8 +41,10 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
-  const guide = getGuide((await params).slug);
+export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
+  const { lang, slug } = await params;
+  if (lang !== "en") notFound();
+  const guide = getGuide(slug);
   if (!guide) notFound();
 
   const url = `${siteConfig.url}/guides/${guide.slug}`;

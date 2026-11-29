@@ -31,13 +31,21 @@ import {
 } from "@/lib/cv-types";
 import { BrandIcon } from "@/components/SiteHeader";
 import AIChat from "./AIChat";
+import { LanguageSwitcher } from "@/components/SiteHeader";
+import { useI18n } from "@/components/I18nProvider";
+import { format } from "@/lib/dictionaries";
+import { cvLocale } from "@/lib/i18n";
+function PdfLoading() {
+  const { dict } = useI18n();
+  return (
+    <button className="button builder-download" disabled>
+      {dict.builder.preparing}
+    </button>
+  );
+}
 const PdfButton = dynamic(() => import("./PdfButton"), {
   ssr: false,
-  loading: () => (
-    <button className="button builder-download" disabled>
-      Preparing…
-    </button>
-  ),
+  loading: () => <PdfLoading />,
 });
 type FieldProps = {
   label: string;
@@ -81,18 +89,23 @@ function Field({
     </label>
   );
 }
-const nav = [
-  { id: "personal", title: "Personal details", icon: UserRound },
-  { id: "summary", title: "Professional summary", icon: FileText },
-  { id: "experience", title: "Experience", icon: BriefcaseBusiness },
-  { id: "education", title: "Education", icon: GraduationCap },
-  { id: "skills", title: "Skills", icon: Wrench },
-  { id: "projects", title: "Projects", icon: FolderKanban },
-  { id: "certifications", title: "Certifications", icon: Award },
-];
+const navItems = [
+  { id: "personal", icon: UserRound },
+  { id: "summary", icon: FileText },
+  { id: "experience", icon: BriefcaseBusiness },
+  { id: "education", icon: GraduationCap },
+  { id: "skills", icon: Wrench },
+  { id: "projects", icon: FolderKanban },
+  { id: "certifications", icon: Award },
+] as const;
+type SectionId = (typeof navItems)[number]["id"];
 export default function BuilderApp() {
   const { data, setData, reset, hydrated } = useCV();
-  const [active, setActive] = useState("personal");
+  const { dict, locale, href } = useI18n();
+  const t = dict.builder;
+  const f = t.fields;
+  const nav = navItems.map((x) => ({ ...x, title: t.nav[x.id] }));
+  const [active, setActive] = useState<SectionId>("personal");
   const [mobilePreview, setMobilePreview] = useState(false);
 
   const personal = (key: string, value: string) =>
@@ -141,34 +154,36 @@ export default function BuilderApp() {
   if (!hydrated)
     return (
       <div className="builder-loading">
-        <Sparkles className="spin" /> Loading your workspace…
+        <Sparkles className="spin" /> {t.loading}
       </div>
     );
   
     return (
     <div className="builder-shell">
       <header className="builder-bar">
-        <Link href="/" className="logo">
+        <Link href={href("/")} className="logo">
           <BrandIcon />
           CVBuilder Tool
         </Link>
         <div className="doc-title">
           <b>
             {data.personal.fullName
-              ? `${data.personal.fullName}’s CV`
-              : "Untitled CV"}
+              ? format(t.docTitle, { name: data.personal.fullName })
+              : t.untitled}
           </b>
           <small>
-            <Check size={12} /> Saved locally
+            <Check size={12} /> {t.savedLocally}
           </small>
         </div>
         <div className="bar-actions">
+          <LanguageSwitcher />
           <button
             className="reset"
             onClick={() =>
-              confirm("Reset your CV to the sample content?") && reset()
+              confirm(t.resetConfirm) && reset()
             }
-            title="Reset CV"
+            title={t.reset}
+            aria-label={t.reset}
           >
             <RotateCcw size={16} />
           </button>
@@ -180,12 +195,12 @@ export default function BuilderApp() {
             {mobilePreview ? (
               <>
                 <PenLine size={16} />
-                Edit
+                {t.edit}
               </>
             ) : (
               <>
                 <Eye size={16} />
-                Preview
+                {t.preview}
               </>
             )}
           </button>
@@ -196,7 +211,7 @@ export default function BuilderApp() {
         className={mobilePreview ? "builder-main show-preview" : "builder-main"}
       >
         <aside className="builder-nav">
-          <small>CV SECTIONS</small>
+          <small>{t.sections}</small>
           {nav.map(({ id, title, icon: Icon }, i) => (
             <button
               key={id}
@@ -213,60 +228,60 @@ export default function BuilderApp() {
           ))}
           <div className="builder-tip">
             <Sparkles size={16} />
-            <b>Quick tip</b>
-            <p>Keep your CV concise. One page is ideal for most roles.</p>
+            <b>{t.tipTitle}</b>
+            <p>{t.tipText}</p>
           </div>
         </aside>
         <section className="editor">
           <div className="editor-head">
-            <span>STEP {nav.findIndex((x) => x.id === active) + 1} OF 7</span>
+            <span>{format(t.step, { n: nav.findIndex((x) => x.id === active) + 1, total: nav.length })}</span>
             <h1>{nav.find((x) => x.id === active)?.title}</h1>
-            <p>{sectionHelp[active]}</p>
+            <p>{t.help[active]}</p>
           </div>
           <div className="editor-fields">
             {active === "personal" && (
               <div className="form-grid">
                 <Field
-                  label="Full name"
+                  label={f.fullName}
                   value={data.personal.fullName}
                   onChange={(v) => personal("fullName", v)}
                   required
                 />
                 <Field
-                  label="Professional title"
+                  label={f.title}
                   value={data.personal.title}
                   onChange={(v) => personal("title", v)}
                   required
                 />
                 <Field
-                  label="Email address"
+                  label={f.email}
                   type="email"
                   value={data.personal.email}
                   onChange={(v) => personal("email", v)}
                 />
                 <Field
-                  label="Phone number"
+                  label={f.phone}
                   type="tel"
                   value={data.personal.phone}
                   onChange={(v) => personal("phone", v)}
                 />
                 <Field
-                  label="Location"
+                  label={f.location}
                   value={data.personal.location}
                   onChange={(v) => personal("location", v)}
                 />
                 <Field
-                  label="LinkedIn"
+                  label={f.linkedin}
                   value={data.personal.linkedin}
                   onChange={(v) => personal("linkedin", v)}
                 />
                 <Field
-                  label="GitHub"
+                  label={f.github}
                   value={data.personal.github}
                   onChange={(v) => personal("github", v)}
                 />
                 <Field
-                  label="Portfolio website"
+                  label={f.website}
                   value={data.personal.website}
                   onChange={(v) => personal("website", v)}
                 />
@@ -276,20 +291,20 @@ export default function BuilderApp() {
               <div className="form-grid">
                 <Field
                   wide
-                  label="Professional summary"
+                  label={f.summary}
                   type="textarea"
                   value={data.summary}
                   onChange={(v) => setData((d) => ({ ...d, summary: v }))}
-                  placeholder="A concise overview of your experience and strengths…"
+                  placeholder={f.summaryPlaceholder}
                 />
                 <small className="char-count">
-                  {data.summary.length} characters · Aim for 300–500
+                  {format(f.characters, { n: data.summary.length })}
                 </small>
               </div>
             )}
             {active === "experience" && (
               <Repeat
-                title="Add experience"
+                title={t.addExperience}
                 onAdd={() =>
                   setData((d) => ({
                     ...d,
@@ -300,32 +315,32 @@ export default function BuilderApp() {
                 {data.experiences.map((x, i) => (
                   <Entry
                     key={x.id}
-                    title={x.role || `Experience ${i + 1}`}
+                    title={x.role || format(t.experienceN, { n: i + 1 })}
                     onRemove={() => remove("experiences", x.id)}
                   >
                     <Field
-                      label="Job title"
+                      label={f.jobTitle}
                       value={x.role}
                       onChange={(v) =>
                         updateList("experiences", x.id, "role", v)
                       }
                     />
                     <Field
-                      label="Company"
+                      label={f.company}
                       value={x.company}
                       onChange={(v) =>
                         updateList("experiences", x.id, "company", v)
                       }
                     />
                     <Field
-                      label="Location"
+                      label={f.location}
                       value={x.location}
                       onChange={(v) =>
                         updateList("experiences", x.id, "location", v)
                       }
                     />
                     <Field
-                      label="Start date"
+                      label={f.start}
                       type="month"
                       value={x.start}
                       onChange={(v) =>
@@ -333,7 +348,7 @@ export default function BuilderApp() {
                       }
                     />
                     <Field
-                      label="End date"
+                      label={f.end}
                       type="month"
                       value={x.end}
                       onChange={(v) =>
@@ -353,11 +368,11 @@ export default function BuilderApp() {
                           )
                         }
                       />
-                      I currently work here
+                      {f.current}
                     </label>
                     <Field
                       wide
-                      label="Achievements & responsibilities"
+                      label={f.achievements}
                       type="textarea"
                       value={x.description}
                       onChange={(v) =>
@@ -370,7 +385,7 @@ export default function BuilderApp() {
             )}
             {active === "education" && (
               <Repeat
-                title="Add education"
+                title={t.addEducation}
                 onAdd={() =>
                   setData((d) => ({
                     ...d,
@@ -381,32 +396,32 @@ export default function BuilderApp() {
                 {data.education.map((x, i) => (
                   <Entry
                     key={x.id}
-                    title={x.degree || `Education ${i + 1}`}
+                    title={x.degree || format(t.educationN, { n: i + 1 })}
                     onRemove={() => remove("education", x.id)}
                   >
                     <Field
-                      label="Degree"
+                      label={f.degree}
                       value={x.degree}
                       onChange={(v) =>
                         updateList("education", x.id, "degree", v)
                       }
                     />
                     <Field
-                      label="Institution"
+                      label={f.institution}
                       value={x.institution}
                       onChange={(v) =>
                         updateList("education", x.id, "institution", v)
                       }
                     />
                     <Field
-                      label="Location"
+                      label={f.location}
                       value={x.location}
                       onChange={(v) =>
                         updateList("education", x.id, "location", v)
                       }
                     />
                     <Field
-                      label="Start date"
+                      label={f.start}
                       type="month"
                       value={x.start}
                       onChange={(v) =>
@@ -414,14 +429,14 @@ export default function BuilderApp() {
                       }
                     />
                     <Field
-                      label="End date"
+                      label={f.end}
                       type="month"
                       value={x.end}
                       onChange={(v) => updateList("education", x.id, "end", v)}
                     />
                     <Field
                       wide
-                      label="Description"
+                      label={f.description}
                       type="textarea"
                       value={x.description}
                       onChange={(v) =>
@@ -440,7 +455,7 @@ export default function BuilderApp() {
             )}
             {active === "projects" && (
               <Repeat
-                title="Add project"
+                title={t.addProject}
                 onAdd={() =>
                   setData((d) => ({
                     ...d,
@@ -451,29 +466,29 @@ export default function BuilderApp() {
                 {data.projects.map((x, i) => (
                   <Entry
                     key={x.id}
-                    title={x.name || `Project ${i + 1}`}
+                    title={x.name || format(t.projectN, { n: i + 1 })}
                     onRemove={() => remove("projects", x.id)}
                   >
                     <Field
-                      label="Project name"
+                      label={f.projectName}
                       value={x.name}
                       onChange={(v) => updateList("projects", x.id, "name", v)}
                     />
                     <Field
-                      label="Technologies"
+                      label={f.technologies}
                       value={x.technologies}
                       onChange={(v) =>
                         updateList("projects", x.id, "technologies", v)
                       }
                     />
                     <Field
-                      label="Project URL"
+                      label={f.projectUrl}
                       type="url"
                       value={x.url}
                       onChange={(v) => updateList("projects", x.id, "url", v)}
                     />
                     <Field
-                      label="GitHub URL"
+                      label={f.githubUrl}
                       type="url"
                       value={x.github}
                       onChange={(v) =>
@@ -482,7 +497,7 @@ export default function BuilderApp() {
                     />
                     <Field
                       wide
-                      label="Description"
+                      label={f.description}
                       type="textarea"
                       value={x.description}
                       onChange={(v) =>
@@ -495,7 +510,7 @@ export default function BuilderApp() {
             )}
             {active === "certifications" && (
               <Repeat
-                title="Add certification"
+                title={t.addCertification}
                 onAdd={() =>
                   setData((d) => ({
                     ...d,
@@ -506,25 +521,25 @@ export default function BuilderApp() {
                 {data.certifications.map((x, i) => (
                   <Entry
                     key={x.id}
-                    title={x.name || `Certification ${i + 1}`}
+                    title={x.name || format(t.certificationN, { n: i + 1 })}
                     onRemove={() => remove("certifications", x.id)}
                   >
                     <Field
-                      label="Certification name"
+                      label={f.certName}
                       value={x.name}
                       onChange={(v) =>
                         updateList("certifications", x.id, "name", v)
                       }
                     />
                     <Field
-                      label="Organization"
+                      label={f.organization}
                       value={x.organization}
                       onChange={(v) =>
                         updateList("certifications", x.id, "organization", v)
                       }
                     />
                     <Field
-                      label="Date"
+                      label={f.date}
                       type="month"
                       value={x.date}
                       onChange={(v) =>
@@ -532,7 +547,7 @@ export default function BuilderApp() {
                       }
                     />
                     <Field
-                      label="Credential URL"
+                      label={f.credentialUrl}
                       type="url"
                       value={x.url}
                       onChange={(v) =>
@@ -551,29 +566,29 @@ export default function BuilderApp() {
                 if (i < nav.length - 1) setActive(nav[i + 1].id);
               }}
             >
-              Save & continue <span>→</span>
+              {t.next} <span className="arrow">→</span>
             </button>
           </div>
         </section>
         <section className="preview-pane">
           <div className="preview-toolbar">
-            <b>Live preview</b>
+            <b>{t.livePreview}</b>
             <div>
-              {templateIds.map((t) => (
+              {templateIds.map((id) => (
                 <button
-                  className={data.template === t ? "active" : ""}
-                  key={t}
-                  title={`${t} template`}
-                  onClick={() => setData((d) => ({ ...d, template: t }))}
+                  className={data.template === id ? "active" : ""}
+                  key={id}
+                  title={format(t.templateTitle, { name: id })}
+                  onClick={() => setData((d) => ({ ...d, template: id }))}
                 >
-                  {t}
+                  {id}
                 </button>
               ))}
             </div>
             <LayoutTemplate size={16} />
           </div>
           <div className="page-wrap">
-            <CVPreview data={data} />
+            <CVPreview data={data} lang={cvLocale(locale)} />
           </div>
         </section>
       </main>
@@ -581,20 +596,6 @@ export default function BuilderApp() {
     </div>
   );
 }
-const sectionHelp: Record<string, string> = {
-  personal:
-    "Let’s start with the essentials. This appears at the top of your CV.",
-  summary:
-    "Write a compelling snapshot of your expertise, impact, and career direction.",
-  experience:
-    "Show where you’ve made an impact. Lead with outcomes, not just duties.",
-  education: "Add your academic background and relevant achievements.",
-  skills:
-    "Highlight the tools, methods, and strengths most relevant to your target role.",
-  projects:
-    "Showcase work that demonstrates your craft, curiosity, and results.",
-  certifications: "Add credentials that strengthen your professional story.",
-};
 
 
 function Repeat({
@@ -627,13 +628,14 @@ function Entry({
   onRemove: () => void;
   children: React.ReactNode;
 }) {
+  const { dict } = useI18n();
   return (
     <div className="entry-form">
       <div className="entry-title">
         <b>{title}</b>
         <span>
           <ChevronDown size={16} />
-          <button onClick={onRemove} aria-label="Remove entry">
+          <button onClick={onRemove} aria-label={dict.builder.removeEntry}>
             <Trash2 size={15} />
           </button>
         </span>
@@ -651,12 +653,14 @@ function Skills({
   onChange: (x: string[]) => void;
 }) {
   const [value, setValue] = useState("");
+  const { dict } = useI18n();
+  const t = dict.builder;
   return (
     <div>
       <div className="skill-input">
         <input
           value={value}
-          placeholder="Type a skill and press Enter"
+          placeholder={t.skillPlaceholder}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && value.trim()) {
@@ -674,7 +678,7 @@ function Skills({
             }
           }}
         >
-          Add
+          {t.add}
         </button>
       </div>
       <div className="skill-chips">
@@ -689,7 +693,7 @@ function Skills({
         ))}
       </div>
       <p className="field-note">
-        Click a skill to remove it. Add 6–10 skills tailored to the role.
+        {t.skillNote}
       </p>
     </div>
   );

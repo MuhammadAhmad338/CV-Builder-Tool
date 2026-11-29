@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArrowRight, Clock3 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { guides } from "@/lib/guides";
@@ -41,7 +42,8 @@ const jsonLd = {
   ],
 };
 
-export default function GuidesPage() {
+export default async function GuidesPage({ params }: PageProps<"/[lang]/guides">) {
+  if ((await params).lang !== "en") notFound();
   return (
     <main>
       <script

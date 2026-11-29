@@ -1,6 +1,6 @@
 "use client";
 import { Document, Font, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import { CVData, TemplateId, sectionTitles, strictAtsTemplates } from "@/lib/cv-types";
+import { CVData, CvLang, TemplateId, cvLabels, formatMonth, sectionTitles, strictAtsTemplates } from "@/lib/cv-types";
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -96,11 +96,11 @@ const s = StyleSheet.create({
   footer:{position:"absolute",left:42,right:42,bottom:20,fontSize:6.5,color:"#98a2b3",textAlign:"right"},
 });
 
-const fmt=(v:string)=>{if(!v)return"";const[y,m]=v.split("-");return new Date(+y,+m-1).toLocaleString("en",{month:"short",year:"numeric"})};
 const safe=(v:string)=>{const clean=v.replace(/^https?:\/\//," ").trim().replace(/\/$/,"");return clean.length>36?`${clean.slice(0,33)}...`:clean};
 
-export default function CVPdf({data}:{data:CVData}) {
-  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const meridian=t==="meridian"; const ledger=t==="ledger"; const bloom=t==="bloom"; const onyx=t==="onyx"; const pulse=t==="pulse"; const horizon=t==="horizon"; const aurora=t==="aurora"; const saffron=t==="saffron"; const hunter=t==="hunter"; const slate=t==="slate"; const editorial=t==="editorial"; const cobalt=t==="cobalt"; const centered=classic||elegant; const strictAts=strictAtsTemplates.has(t); const v=strictAts?atsVariants[t as keyof typeof atsVariants]:undefined; const dense=compact||t==="metro"; const titles=sectionTitles(t);
+export default function CVPdf({data,lang="en"}:{data:CVData;lang?:CvLang}) {
+  const fmt=(v:string)=>formatMonth(v,lang); const l=cvLabels(lang);
+  const t=data.template; const colors=palette[t]; const classic=t==="classic"; const executive=t==="executive"; const minimal=t==="minimal"; const creative=t==="creative"; const swiss=t==="swiss"; const compact=t==="compact"; const elegant=t==="elegant"; const meridian=t==="meridian"; const ledger=t==="ledger"; const bloom=t==="bloom"; const onyx=t==="onyx"; const pulse=t==="pulse"; const horizon=t==="horizon"; const aurora=t==="aurora"; const saffron=t==="saffron"; const hunter=t==="hunter"; const slate=t==="slate"; const editorial=t==="editorial"; const cobalt=t==="cobalt"; const centered=classic||elegant; const strictAts=strictAtsTemplates.has(t); const v=strictAts?atsVariants[t as keyof typeof atsVariants]:undefined; const dense=compact||t==="metro"; const titles=sectionTitles(t,lang);
   const pageStyle=[s.page,t==="modern"?s.pageModern:{},classic?s.pageClassic:{},executive?s.pageExecutive:{},minimal?s.pageMinimal:{},creative?s.pageCreative:{},swiss?s.pageSwiss:{},compact?s.pageCompact:{},elegant?s.pageElegant:{},meridian?s.pageMeridian:{},ledger?s.pageLedger:{},bloom?s.pageBloom:{},onyx?s.pageOnyx:{},pulse?s.pagePulse:{},horizon?s.pageHorizon:{},aurora?s.pageAurora:{},saffron?s.pageSaffron:{},hunter?s.pageHunter:{},slate?s.pageSlate:{},editorial?s.pageEditorial:{},cobalt?s.pageCobalt:{},v?.page??{}];
   const headStyle=[s.head,centered?s.headCentered:{},executive?s.headExecutive:{},compact?s.headCompact:{},ledger?s.headLedger:{},onyx?s.headOnyx:{},horizon?s.headHorizon:{},saffron?s.headSaffron:{},editorial?s.headEditorial:{},v?.head??{}];
   const nameStyle=[s.name,classic?s.nameClassic:{},minimal?s.nameMinimal:{},creative?s.nameCreative:{},swiss?s.nameSwiss:{},compact?s.nameCompact:{},elegant?s.nameElegant:{},onyx?s.nameOnyx:{},pulse?s.namePulse:{},editorial?s.nameEditorial:{},{color:colors.ink},v?.name??{}];
@@ -111,14 +111,14 @@ export default function CVPdf({data}:{data:CVData}) {
   const p=data.personal; const contact=[p.email,p.phone,p.location,p.linkedin,p.github,p.website].filter(Boolean).map(safe).join("  |  ");
   const section=(title:string,children:React.ReactNode)=><View style={[s.section,dense?s.sectionCompact:{}]} minPresenceAhead={54}><Text style={sectionTitleStyle}>{title}</Text>{children}</View>;
   const entry=(key:string,title:string,dates?:string,subtitle?:string,description?:string,meta?:string)=><View key={key} style={[s.entry,dense?s.entryCompact:{}]} wrap={false}><View style={s.row}><View style={s.mainCol}><Text style={itemTitleStyle}>{title}</Text></View>{dates&&<Text style={s.dateCol}>{dates}</Text>}</View>{subtitle&&<Text style={companyStyle}>{subtitle}</Text>}{description&&<Text style={bodyStyle}>{description}</Text>}{meta&&<Text style={s.projectMeta}>{safe(meta)}</Text>}</View>;
-  return <Document title={`${p.fullName||"Professional"} CV`} author={p.fullName||"CVBuilder Tool"} subject="Curriculum Vitae"><Page size="A4" style={pageStyle} wrap>
-    <View style={headStyle}><Text style={nameStyle}>{p.fullName||"Your name"}</Text><Text style={roleStyle}>{p.title||"Professional title"}</Text><Text style={[s.contact,centered?s.contactCentered:{},v?.contact??{}]}>{contact}</Text></View>
+  return <Document title={`${p.fullName||"Professional"} CV`} author={p.fullName||"CVBuilder Tool"} subject={l.subject} language={lang}><Page size="A4" style={pageStyle} wrap>
+    <View style={headStyle}><Text style={nameStyle}>{p.fullName||l.yourName}</Text><Text style={roleStyle}>{p.title||l.professionalTitle}</Text><Text style={[s.contact,centered?s.contactCentered:{},v?.contact??{}]}>{contact}</Text></View>
     {data.summary&&section(titles.summary,<Text style={bodyStyle}>{data.summary}</Text>)}
-    {!!data.experiences.length&&section(titles.experience,data.experiences.map(x=>entry(x.id,x.role||"Role",`${fmt(x.start)}${x.start?" - ":""}${x.current?"Present":fmt(x.end)}`,`${x.company}${x.location?` | ${x.location}`:""}`,x.description)))}
-    {!!data.education.length&&section(titles.education,data.education.map(x=>entry(x.id,x.degree||"Degree",`${fmt(x.start)}${x.start?" - ":""}${fmt(x.end)}`,`${x.institution}${x.location?` | ${x.location}`:""}`,x.description)))}
+    {!!data.experiences.length&&section(titles.experience,data.experiences.map(x=>entry(x.id,x.role||l.role,`${fmt(x.start)}${x.start?" - ":""}${x.current?l.present:fmt(x.end)}`,`${x.company}${x.location?` | ${x.location}`:""}`,x.description)))}
+    {!!data.education.length&&section(titles.education,data.education.map(x=>entry(x.id,x.degree||l.degree,`${fmt(x.start)}${x.start?" - ":""}${fmt(x.end)}`,`${x.institution}${x.location?` | ${x.location}`:""}`,x.description)))}
     {!!data.skills.length&&section(titles.skills,strictAts?<Text style={bodyStyle}>{data.skills.join("  •  ")}</Text>:<View style={s.skills}>{data.skills.map(x=><Text key={x} style={skillStyle}>{x}</Text>)}</View>)}
-    {!!data.projects.length&&section(titles.projects,data.projects.map(x=>entry(x.id,x.name||"Project",x.url?safe(x.url):undefined,undefined,x.description,[x.technologies,x.github].filter(Boolean).join(" | "))))}
-    {!!data.certifications.length&&section(titles.certifications,data.certifications.map(x=>entry(x.id,x.name||"Certification",fmt(x.date),x.organization,undefined,x.url)))}
+    {!!data.projects.length&&section(titles.projects,data.projects.map(x=>entry(x.id,x.name||l.project,x.url?safe(x.url):undefined,undefined,x.description,[x.technologies,x.github].filter(Boolean).join(" | "))))}
+    {!!data.certifications.length&&section(titles.certifications,data.certifications.map(x=>entry(x.id,x.name||l.certification,fmt(x.date),x.organization,undefined,x.url)))}
     <Text fixed style={s.footer} render={({pageNumber,totalPages})=>`${p.fullName||"CV"}  |  ${pageNumber} / ${totalPages}`}/>
   </Page></Document>;
 }

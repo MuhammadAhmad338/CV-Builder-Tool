@@ -3120,3 +3120,63 @@ body {
     font-size: 36px;
   }
 }
+
+/* ---------- Language switcher ---------- */
+.nav-links {
+  gap: 26px;
+}
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #e1e4ea;
+  border-radius: 8px;
+  background: white;
+  color: #50596b;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lang-switch:hover,
+.lang-switch:focus-within {
+  border-color: #c9c4f5;
+  color: var(--indigo);
+}
+.lang-switch select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+@media (max-width: 760px) {
+  .nav-links .lang-switch {
+    align-self: flex-start;
+  }
+  .bar-actions .lang-switch {
+    padding: 8px;
+  }
+  .bar-actions .lang-switch select {
+    max-width: 58px;
+  }
+}
+
+/* ---------- Right-to-left (Arabic) ---------- */
+[dir="rtl"] .bar-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .arrow,
+[dir="rtl"] .editor-next span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+/* CV pages and mock documents stay left-to-right: their headings are never Arabic. */
+[dir="rtl"] .cv-page,
+[dir="rtl"] .fake-page {
+  text-align: left;
+}
