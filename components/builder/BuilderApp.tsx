@@ -36,6 +36,7 @@ import { LanguageSwitcher } from "@/components/SiteHeader";
 import { useI18n } from "@/components/I18nProvider";
 import { format } from "@/lib/dictionaries";
 import { cvLocale } from "@/lib/i18n";
+
 function PdfLoading() {
   const { dict } = useI18n();
   return (
@@ -45,6 +46,7 @@ function PdfLoading() {
     </button>
   );
 }
+
 const PdfButton = dynamic(() => import("./PdfButton"), {
   ssr: false,
   loading: () => <PdfLoading />,
@@ -58,6 +60,7 @@ type FieldProps = {
   wide?: boolean;
   required?: boolean;
 };
+
 function Field({
   label,
   value,
@@ -91,6 +94,7 @@ function Field({
     </label>
   );
 }
+
 const navItems = [
   { id: "personal", icon: UserRound },
   { id: "summary", icon: FileText },
@@ -100,7 +104,9 @@ const navItems = [
   { id: "projects", icon: FolderKanban },
   { id: "certifications", icon: Award },
 ] as const;
+
 type SectionId = (typeof navItems)[number]["id"];
+
 export default function BuilderApp() {
   const { data, setData, reset, hydrated } = useCV();
   const { dict, locale, href } = useI18n();

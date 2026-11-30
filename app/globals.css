@@ -3267,3 +3267,46 @@ body {
   }
 }
 
+
+/* ---------- Mobile: AI coach button sits in the sticky "Save & continue" bar ---------- */
+@media (max-width: 760px) {
+  /* The editor no longer scrolls on its own on mobile, so let the bar stick to the viewport */
+  .editor {
+    overflow: visible;
+  }
+  .editor-next {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 5;
+  }
+  /* Same height as the Save button and vertically centred in the bar's reserved right slot */
+  .ai-chat {
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .ai-chat-toggle {
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px #30279038;
+  }
+  .ai-chat-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* Open panel fills the space above the button */
+  .ai-chat-panel {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 140px);
+  }
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .ai-chat {
+    right: auto;
+    left: 16px;
+  }
+  [dir="rtl"] .editor-next {
+    padding-left: 76px;
+    padding-right: 22px;
+  }
+}
