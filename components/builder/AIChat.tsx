@@ -1,9 +1,11 @@
 "use client"
+
 import ReactMarkdown from "react-markdown";
 import type { CVData } from "@/lib/cv-types";
 import { useEffect, useRef, useState } from "react";
-import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useI18n } from "@/components/I18nProvider";
+import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from "lucide-react";
+
 
 type Message = { role: "user" | "assistant"; content: string };
 

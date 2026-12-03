@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Download, FileCheck2, LayoutTemplate, LockKeyhole, PencilLine, Zap } from "lucide-react";
-import SiteHeader from "@/components/SiteHeader";
 import { siteConfig } from "@/lib/site";
+import SiteHeader from "@/components/SiteHeader";
 import { getDictionary } from "@/lib/dictionaries";
 import { hasLocale, languageAlternates, localePath } from "@/lib/i18n";
+import { ArrowRight, Download, FileCheck2, LayoutTemplate, LockKeyhole, PencilLine, Zap } from "lucide-react";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/resume-builder">): Promise<Metadata> {
   const { lang } = await params;

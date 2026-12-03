@@ -83,15 +83,15 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
       },
       ...(guide.faqs?.length
         ? [
-            {
-              "@type": "FAQPage",
-              mainEntity: guide.faqs.map(({ question, answer }) => ({
-                "@type": "Question",
-                name: question,
-                acceptedAnswer: { "@type": "Answer", text: answer },
-              })),
-            },
-          ]
+          {
+            "@type": "FAQPage",
+            mainEntity: guide.faqs.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
+        ]
         : []),
     ],
   };
