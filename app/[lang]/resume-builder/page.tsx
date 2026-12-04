@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/resume-bui
     keywords: ["resume builder", "free resume builder", "resume maker", "resume", "resume templates", "ATS resume", "online resume builder", "make a resume"],
     alternates: languageAlternates(lang, "/resume-builder"),
     openGraph: { title: `${title} | ${siteConfig.name}`, description, url: localePath(lang, "/resume-builder") },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description }
   };
 }
 
