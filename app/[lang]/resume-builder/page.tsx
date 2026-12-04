@@ -61,9 +61,9 @@ export default async function ResumeBuilderPage({ params }: PageProps<"/[lang]/r
           "@type": "Question",
           name: question,
           acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
-      },
-    ],
+        }))
+      }
+    ]
   };
 
   return (
