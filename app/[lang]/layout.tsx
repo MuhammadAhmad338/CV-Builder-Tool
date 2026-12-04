@@ -7,19 +7,21 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { getDictionary } from "@/lib/dictionaries";
 import { dir, hasLocale, htmlLang, languageAlternates, locales, ogLocale } from "@/lib/i18n";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
+import { Geist_Mono, Google_Sans_Flex } from "next/font/google";
 
-const manrope = Manrope({
-  variable: "--font-body",
-  subsets: ["latin"],
+// Google Sans Flex is the single UI typeface. It is a variable font: the extra
+// axes let headings use optical sizing, width and rounded terminals.
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  axes: ["opsz", "wdth", "ROND"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const instrument = Instrument_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400" });
 
 export const dynamicParams = false;
 
@@ -53,7 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={htmlLang[lang]}
       dir={dir(lang)}
-      className={`${manrope.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
+      className={`${googleSansFlex.variable} ${geistMono.variable} h-full antialiased`}
     >
       <GoogleAnalytics gaId="G-LQB6FV4EFG" />
       <body className="min-h-full flex flex-col">
